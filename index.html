@@ -57,7 +57,7 @@
   .grid {
     margin-top: clamp(28px, 5vw, 48px);
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 14px;
   }
 
@@ -133,6 +133,46 @@
   }
   .app a:hover .open { filter: brightness(.88); }
 
+  /* Big buttons (sit in the free grid cells beside the last box) */
+  .tools {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .big {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 84px;
+    padding-block: 18px;
+    padding-inline: 24px;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(18, 38, 63, .18);
+    transition: transform .18s ease, filter .15s ease;
+  }
+  .big:hover, .big:focus-visible { transform: translateY(-3px); filter: brightness(.9); }
+  .big:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .big-gemini { background: #6c47ff; }
+  .big-linkedin { background: #0a66c2; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .tools { grid-column: span 1; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 380px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
   /* Tints (all pass contrast with white text) */
   .t-link  { --tint: #0a66c2; }
   .t-hook  { --tint: #057642; }
@@ -162,7 +202,12 @@
   </header>
 
   <main>
-    <div class="grid" id="apps"></div>
+    <div class="grid" id="apps">
+    <div class="tools">
+      <a class="big big-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener"><span aria-hidden="true">✦</span> Open Gemini</a>
+      <a class="big big-linkedin" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener"><span aria-hidden="true">in</span> Open LinkedIn</a>
+    </div>
+    </div>
   </main>
 
   <footer>Read your post once before you publish it.</footer>
@@ -194,7 +239,7 @@
         '<div class="url">' + href.replace("https://", "") + '</div>' +
         '<span class="open">Open ' + app.name + '</span>' +
       '</a>';
-    grid.appendChild(li);
+    grid.insertBefore(li, grid.querySelector(".tools"));
   });
 </script>
 </body>
