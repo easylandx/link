@@ -170,54 +170,236 @@
 
 <script>
 const industries = {
-  tech: ["AI agents", "building in public", "career growth", "authenticity"],
-  marketing: ["personal brand", "content that feels human", "LinkedIn growth"],
-  sales: ["outbound", "rejection", "real relationships"],
-  leadership: ["vulnerability", "leading through change", "career decisions"],
-  general: ["career growth", "authenticity", "personal development", "lessons learned"]
+  tech: ["AI agents", "building in public", "career growth", "responsible automation", "product thinking", "technical leadership", "human-centred AI", "learning to code", "shipping faster", "the future of work"],
+  marketing: ["personal brand", "content that feels human", "audience trust", "brand positioning", "creative strategy", "community building", "customer insight", "storytelling", "campaign experiments", "marketing measurement"],
+  sales: ["outbound", "rejection", "real relationships", "discovery calls", "customer trust", "follow-up discipline", "negotiation", "pipeline quality", "the buying process", "long-term accounts"],
+  leadership: ["vulnerability", "leading through change", "career decisions", "team trust", "giving feedback", "decision-making", "delegation", "hiring well", "psychological safety", "managing uncertainty"],
+  general: ["career growth", "authenticity", "personal development", "lessons learned", "creative confidence", "building better habits", "handling uncertainty", "starting over", "learning from failure", "making meaningful progress"]
 };
 
-const hooks = [
-  "Yesterday I almost quit.",
-  "I still remember the exact moment everything shifted.",
-  "Three years ago I was completely wrong about this.",
-  "I got a message at 11:47 pm that changed everything.",
-  "I’ve been thinking a lot about this lately.",
-  "Something unexpected happened this week."
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+
+let recentPosts = [];
+let recentPrompts = [];
+let previousTopic = "";
+let previousTone = "";
+
+const postFormats = [
+  ({topic, tone}) => {
+    const openers = [
+      `A small lesson about ${topic} that took me far too long to learn:`,
+      `I used to make ${topic} much harder than it needed to be.`,
+      `Here's an opinion about ${topic} that I didn't always hold:`
+    ];
+    return `${pick(openers)}
+
+${pick([
+      "I chased the impressive-looking option.",
+      "I focused on what was easiest to measure.",
+      "I kept waiting until I felt completely ready."
+    ])} It looked sensible on paper, but it missed what mattered most.
+
+The shift was simple: ${pick([
+      "pay attention to the people affected by the work",
+      "make the next step smaller and more specific",
+      "ask a better question before looking for a faster answer",
+      "treat consistency as a skill, not a personality trait"
+    ])}.
+
+That's what changed my approach to ${topic}. Not a shortcut. A better way to think about the work.`;
+  },
+  ({topic}) => {
+    const steps = shuffle([
+      "Get clear on the outcome before choosing the tool.",
+      "Ask someone close to the problem what they actually need.",
+      "Test one small change before rebuilding the whole process.",
+      "Review what happened without turning it into a blame exercise.",
+      "Keep the part that works. Be willing to replace the rest."
+    ]).slice(0, 3);
+    return `A practical reset for anyone working on ${topic}:
+
+${steps.map((s, i) => `${i + 1}. ${s}`).join(String.fromCharCode(10, 10))}
+
+It isn't glamorous. It is repeatable — and repeatable beats complicated more often than we admit.`;
+  },
+  ({topic}) => {
+    const contrasts = [
+      ["looking busy", "making useful progress"],
+      ["having the perfect answer", "being willing to ask a better question"],
+      ["chasing attention", "earning trust"],
+      ["moving quickly", "knowing where you're going"],
+      ["avoiding mistakes", "learning from small experiments"]
+    ];
+    const [oldWay, newWay] = pick(contrasts);
+    return `A reminder I keep coming back to:
+
+${topic} isn't about ${oldWay}.
+
+It's about ${newWay}.
+
+That distinction changes the decisions you make, the conversations you have, and the work you choose to prioritise.
+
+Less performance. More substance.`;
+  },
+  ({topic}) => {
+    const questions = [
+      "What are we assuming that we haven't actually tested?",
+      "Who benefits if we solve this properly?",
+      "What would we do differently if we started today?",
+      "Which part of this process exists only because 'we've always done it'?",
+      "What is the smallest useful thing we can learn this week?"
+    ];
+    return `One question has improved the way I approach ${topic}:
+
+“${pick(questions)}”
+
+It slows the rush to a solution just enough to reveal the real problem.
+
+Sometimes progress starts with a better question, not a bigger plan.`;
+  },
+  ({topic}) => {
+    const miniStories = [
+      ["The plan was polished. The result wasn't.", "We had to stop defending the plan and listen to what the evidence was telling us."],
+      ["I expected the complicated part to be the hardest.", "The real challenge was getting the basics right, repeatedly."],
+      ["The first attempt got very little attention.", "But the conversations it started were more valuable than the numbers suggested."],
+      ["I thought I needed another strategy.", "What I needed was to follow through on the one already in front of me."]
+    ];
+    const [opening, turn] = pick(miniStories);
+    return `${opening}
+
+While working on ${topic}, I ran into a familiar trap: confusing activity with progress.
+
+${turn}
+
+A useful reminder that the best lesson is not always the most dramatic one.`;
+  },
+  ({topic}) => {
+    const myths = [
+      ["You need to know everything before you begin.", "You need a sensible first step and a way to learn."],
+      ["Good work should speak for itself.", "Good work deserves clear communication, too."],
+      ["A setback means the plan failed.", "A setback can be information that improves the plan."],
+      ["More tools automatically mean better results.", "A clear process matters more than a crowded toolkit."]
+    ];
+    const [myth, reality] = pick(myths);
+    return `A myth worth challenging in ${topic}:
+
+“${myth}”
+
+A more useful view: ${reality}
+
+Changing that belief can change the way you show up every day.`;
+  }
 ];
 
-const lessons = {
-  vulnerable: "The moment I started sharing the messy middle instead of only the wins, everything changed.",
-  inspirational: "You don’t need a perfect story. You need an honest one. The market is hungry for real in 2026.",
-  professional: "The highest-performing content this year shares one trait: it could only have been written by someone who lived it.",
-  humorous: "Turns out the algorithm has better taste than half the growth hacks we were sold."
+const toneVoices = {
+  vulnerable: [
+    "I don't have a neat success story here. I'm still learning, and that's exactly why this lesson matters.",
+    "This is something I'm working on myself, not advice from someone who has it all figured out.",
+    "I'll be honest: I got this wrong before I started to understand it."
+  ],
+  inspirational: [
+    "Small, deliberate improvements have a way of becoming meaningful change.",
+    "You don't need a dramatic breakthrough. You need the courage to keep improving the ordinary days.",
+    "Progress is often quieter than we expect — but it still counts."
+  ],
+  professional: [
+    "The takeaway is practical: align the goal, the process and the people doing the work.",
+    "The strongest outcomes tend to come from clear priorities and consistent execution.",
+    "A useful principle: make the objective explicit, then measure what genuinely matters."
+  ],
+  humorous: [
+    "Naturally, the simple answer took me three spreadsheets and a mildly dramatic coffee break to discover.",
+    "It turns out that 'work harder and hope' is not a particularly robust strategy.",
+    "If only the complicated approach came with a complimentary instruction manual."
+  ]
 };
 
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+const endings = [
+  "What's one thing you've changed your mind about recently?",
+  "How do you approach this in your own work?",
+  "Curious to hear what has worked in your experience.",
+  "What would you add to this?",
+  "Have you noticed the same thing?",
+  "I'd be interested in a different perspective — what am I missing?",
+  "What's the most useful lesson you've learned about this?"
+];
+
+const postClosers = [
+  ({topic, tone}) => `${pick(toneVoices[tone])}
+
+${pick(endings)}`,
+  ({topic}) => `The point isn't to have a perfect process for ${topic}. It's to keep making the process more useful.
+
+${pick(endings)}`,
+  ({topic}) => `A thought to take into the next conversation about ${topic}:
+
+Make it clearer. Make it human. Make it useful.
+
+${pick(endings)}`
+];
+
+const hashtagSets = {
+  tech: ["#Technology", "#AI", "#Innovation", "#FutureOfWork", "#ProductThinking", "#DigitalTransformation"],
+  marketing: ["#Marketing", "#BrandStrategy", "#ContentMarketing", "#Storytelling", "#CustomerExperience", "#Creativity"],
+  sales: ["#Sales", "#CustomerSuccess", "#Relationships", "#BusinessDevelopment", "#Communication", "#Growth"],
+  leadership: ["#Leadership", "#Teamwork", "#Management", "#PeopleFirst", "#WorkCulture", "#ProfessionalGrowth"],
+  general: ["#CareerGrowth", "#Learning", "#PersonalDevelopment", "#WorkLife", "#Creativity", "#GrowthMindset"]
+};
+
+const promptConcepts = [
+  ({topic}) => `Create an editorial-style documentary photograph about ${topic}. Capture a candid moment of a professional thinking through a real challenge in a lived-in workspace. Frame the subject off-centre with generous negative space, soft window light, subtle film grain and natural skin texture. Muted warm neutrals, 50mm lens, intimate human perspective. The image should feel observed rather than staged. No text, logos, watermarks or fake UI.`,
+  ({topic}) => `Design a sophisticated conceptual visual representing ${topic}: a single, clear metaphor built from tactile everyday objects arranged on a dark studio surface. Dramatic directional light, sculptural shadows, restrained colour palette with one vivid accent, precise art direction, top-down composition. Premium business-magazine photography, realistic materials, visually striking but not cluttered. No words, typography, logos or watermark.`,
+  ({topic}) => `Photograph a collaborative working session that subtly communicates ${topic}. Show three colleagues in a genuine exchange around a table, captured mid-gesture rather than posing at the camera. Wide environmental composition, contemporary but believable office, daylight mixed with practical warm lighting, documentary photojournalism, rich natural detail. Diverse, realistic adults; no staged handshake. No text, logos or watermark.`,
+  ({topic}) => `Create a minimalist 3D editorial illustration about ${topic}. Use an unexpected visual metaphor, bold geometric forms, layered translucent materials and carefully controlled soft shadows. Isometric camera angle, clean warm off-white background, a distinctive palette of cobalt, coral and graphite. High-end design publication aesthetic, balanced negative space. No lettering, labels, logos or watermark.`,
+  ({topic}) => `Create a cinematic, photorealistic environmental portrait connected to ${topic}. Place one thoughtful professional in a striking architectural setting with strong leading lines and natural movement in the background. Use late-afternoon side light, deep but realistic tonal range, 35mm street-photography feel and an unforced expression. Sophisticated, contemporary editorial art direction. No text, logos, watermarks or artificial-looking effects.`,
+  ({topic}) => `Illustrate ${topic} as a refined paper-craft collage. Combine cut-paper shapes, torn edges, subtle shadows and a few hand-textured elements into an intelligent visual metaphor. Asymmetric layout, tactile detail, limited palette of forest green, cream and burnt orange. Contemporary independent magazine style, crisp composition, no words, lettering, logos or watermark.`,
+  ({topic}) => `Produce a macro still-life photograph that symbolises ${topic} without depicting a person. Focus on an unusual arrangement of practical objects, fine surface textures and a single compelling detail. Shallow depth of field, directional studio lighting, quiet cinematic mood, elegant colour grading and precise composition. Premium editorial quality. No text, logos or watermark.`,
+  ({topic}) => `Create a bright, optimistic editorial illustration inspired by ${topic}, using expressive hand-drawn linework, loose organic shapes and a playful but polished composition. Use a fresh palette of sky blue, tangerine, lilac and warm cream. Flat-meets-textured visual style, clear focal point and plenty of breathing room. No words, typography, logos or watermark.`
+];
+
+const imageDetails = [
+  "Use a vertical 4:5 crop suitable for a LinkedIn feed.",
+  "Use a wide 16:9 composition with the main subject in the right third.",
+  "Use a square 1:1 crop with a strong central focal point.",
+  "Keep the visual legible at mobile-screen size and avoid tiny details."
+];
+
+function uniquePick(items, history, keyFn) {
+  const available = items.filter(item => !history.includes(keyFn(item)));
+  const chosen = pick(available.length ? available : items);
+  history.push(keyFn(chosen));
+  if (history.length > 40) history.shift();
+  return chosen;
 }
 
 function generate() {
   const industry = document.getElementById("industry").value;
   const tone = document.getElementById("tone").value;
-  const topic = pick(industries[industry]);
+  let topic = pick(industries[industry]);
+  if (topic === previousTopic && industries[industry].length > 1) {
+    topic = pick(industries[industry].filter(t => t !== previousTopic));
+  }
+  previousTopic = topic;
 
-  const hook = pick(hooks);
-  
-  const body = `It wasn’t dramatic. Just a quiet realization while working on ${topic}.\n\nI had been doing the “smart” thing for months — following the playbooks and sounding professional. And I was completely drained.`;
+  const context = {topic, tone};
+  const format = uniquePick(postFormats, recentPosts, fn => fn.toString());
+  const postBody = format(context);
+  const voice = pick(toneVoices[tone]);
+  const closer = pick(postClosers)(context);
+  const hashtags = shuffle(hashtagSets[industry]).slice(0, 3).join(" ");
+  const post = `${postBody}
 
-  const lesson = lessons[tone];
-  const cta = pick([
-    "What was a quiet moment that changed your direction? I’d love to read it.",
-    "If this hit home, drop a 🔥 or share your version below.",
-    "Save this if you needed the reminder."
-  ]);
+${voice}
 
-  const tags = `#${topic.replace(/\s+/g,'')} #CareerGrowth #Authenticity #LinkedIn`;
+${closer}
 
-  const post = `${hook}\n\n${body}\n\n${lesson}\n\n${cta}\n\n${tags}`;
+${hashtags}`;
 
-  const prompt = `Photorealistic professional photograph, natural lighting, shallow depth of field, authentic emotion, LinkedIn aesthetic. A thoughtful professional looking reflective yet hopeful, soft natural light, genuine expression that matches a personal story about ${topic}. Clean composition, high emotional resonance, no text overlays, perfect for LinkedIn post, 4k`;
+  const promptBuilder = uniquePick(promptConcepts, recentPrompts, fn => fn.toString());
+  const prompt = `${promptBuilder(context)}
+
+${pick(imageDetails)}`;
 
   document.getElementById("postText").innerText = post;
   document.getElementById("promptText").innerText = prompt;
@@ -240,11 +422,15 @@ function copyText(id, btn) {
 document.getElementById("generateBtn").addEventListener("click", generate);
 
 document.getElementById("randomBtn").addEventListener("click", () => {
-  const inds = ["tech","marketing","sales","leadership","general"];
-  const tones = ["vulnerable","inspirational","professional","humorous"];
-  document.getElementById("industry").value = pick(inds);
-  document.getElementById("tone").value = pick(tones);
-  generate(); // also generate immediately
+  const inds = ["tech", "marketing", "sales", "leadership", "general"];
+  const tones = ["vulnerable", "inspirational", "professional", "humorous"];
+  let nextIndustry = pick(inds);
+  let nextTone = pick(tones);
+  if (nextIndustry === document.getElementById("industry").value) nextIndustry = pick(inds.filter(x => x !== nextIndustry));
+  if (nextTone === document.getElementById("tone").value) nextTone = pick(tones.filter(x => x !== nextTone));
+  document.getElementById("industry").value = nextIndustry;
+  document.getElementById("tone").value = nextTone;
+  generate();
 });
 </script>
 </body>
