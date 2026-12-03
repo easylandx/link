@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hook — Instant LinkedIn Post & Gemini Prompt Generator</title>
+  <style>
+    :root {
+      --bg: #f3f2ef;
+      --surface: #ffffff;
+      --border: #e0e0e0;
+      --text: #191919;
+      --text-muted: #666666;
+      --primary: #0a66c2;
+      --primary-hover: #004182;
+      --emerald: #057642;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
+    .app-card { width: 100%; max-width: 640px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    p.sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+    button { cursor: pointer; border: none; border-radius: 20px; padding: 12px 24px; font-weight: 700; font-size: 1rem; width: 100%; background: var(--primary); color: #fff; transition: background 0.15s; }
+    button:hover { background: var(--primary-hover); }
+    .output-group { margin-top: 20px; }
+    label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .box-container { position: relative; margin-bottom: 16px; }
+    textarea {
+      width: 100%; height: 160px; padding: 12px; border-radius: var(--radius); border: 1px solid var(--border);
+      background: #fafafa; color: var(--text); font-size: 0.95rem; line-height: 1.5; resize: vertical;
+    }
+    textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    .copy-btn {
+      position: absolute; top: 32px; right: 10px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--primary); font-size: 0.75rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; width: auto;
+    }
+    .copy-btn:hover { background: #f0f7ff; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #191919; color: #fff;
+      padding: 10px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-card">
+    <h1>⚡ Hook</h1>
+    <p class="sub">Click once to generate a viral LinkedIn post and its exact Gemini image prompt.</p>
+    
+    <button onclick="generateRandomPost()">🎲 Generate New Viral Post & Prompt</button>
+
+    <div class="output-group">
+      <div class="box-container">
+        <label>1. LinkedIn Post Text</label>
+        <textarea id="postText" readonly></textarea>
+        <button class="copy-btn" onclick="copyField('postText', 'LinkedIn Post copied!')">Copy Post</button>
+      </div>
+
+      <div class="box-container">
+        <label>2. Gemini Image Prompt (Paste into Gemini)</label>
+        <textarea id="promptText" style="height: 100px;" readonly></textarea>
+        <button class="copy-btn" onclick="copyField('promptText', 'Gemini prompt copied!')">Copy Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const topics = [
+      {
+        topic: "Why small 3-person teams are outshipping 50-person departments",
+        hook: "Everyone is talking about scaling headcount.\n\nAlmost everyone is missing the real secret: smaller teams win faster.",
+        body: "When you have 50 people, meetings consume 60% of the day.\n\nWhen you have 3 people, execution takes over.\n\n1. Eliminate approval layers.\n2. Ship small value every 48 hours.\n3. Let direct customer feedback guide your next move.\n\nSpeed is the ultimate competitive advantage.",
+        cta: "What is your take on team size vs velocity? Drop your thoughts below.",
+        prompt: "Editorial minimalist studio photography illustrating agile micro-teams outshipping large corporations. Crisp daylight, tactile matte paper textures, deep professional blue and emerald green accents, high contrast, zero text or letters, 4:5 vertical format."
+      },
+      {
+        topic: "The quiet shift from monthly subscriptions to one-time utility tools",
+        hook: "Subscription fatigue is real.\n\nBuyers are quietly abandoning bloated monthly SaaS in favor of instant one-time tools.",
+        body: "Users don't want another recurring bill to audit every month.\n\nThey want a utility that solves one specific problem instantly, permanently, and without friction.\n\nTransparency and speed beat monthly lock-in every single time.",
+        cta: "Are you seeing buyers prefer one-time tools over subscriptions? Let me know.",
+        prompt: "Clean isometric studio shot of a digital utility tool interface floating over tactile matte paper, deep professional blue and vibrant green accents, crisp lighting, zero text, 4:5 vertical."
+      },
+      {
+        topic: "Why raw, unpolished founder demos convert 3x higher than studio ads",
+        hook: "Stop spending thousands on slick agency videos.\n\nRaw, imperfect founder demos convert significantly higher.",
+        body: "People buy from humans, not production companies.\n\nWhen a founder records a screen straight from their desk, stumbles slightly over a word, and shows real product passion, trust skyrockets immediately.",
+        cta: "Do you trust raw founder demos more than polished corporate ads? Repost if you agree.",
+        prompt: "Minimalist minimalist studio photography showing a glowing screen casting light on a clean wooden desk, professional blue tones, warm ambient highlights, zero text, 4:5 vertical."
+      },
+      {
+        topic: "Asynchronous deep work blocks replacing status meetings",
+        hook: "The 30-minute status meeting is the silent killer of deep engineering work.",
+        body: "Top-performing teams have banned internal status updates entirely.\n\nInstead, they rely on async written recaps and dedicated 3-hour deep work blocks.\n\nProtecting maker time changes everything.",
+        cta: "How many hours of uninterrupted deep work do you get each day? Share below.",
+        prompt: "Abstract minimalist sculpture representing focus and calm space, professional blue and green color harmony, soft daylight, zero text, 4:5 vertical."
+      }
+    ];
+
+    function generateRandomPost() {
+      const item = topics[Math.floor(Math.random() * topics.length)];
+      const fullPost = `${item.hook}\n\n${item.body}\n\n${item.cta}\n\n#Strategy #Innovation #Growth #Leadership`;
+      
+      document.getElementById('postText').value = fullPost.replace(/\\n/g, '\n');
+      document.getElementById('promptText').value = item.prompt;
+    }
+
+    function copyField(elementId, msg) {
+      const el = document.getElementById(elementId);
+      navigator.clipboard.writeText(el.value);
+      showToast(msg);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // Generate one on load
+    generateRandomPost();
+  </script>
+</body>
+</html>

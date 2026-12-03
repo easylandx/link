@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post</title>
+<style>
+:root{--bg:#F4F2EE;--card:#fff;--ink:#191919;--mute:#5e5e5e;--blue:#0A66C2;--dark:#004182;--line:#d9d6d0;--soft:#E8F3FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+h1{margin:8px 0 0;font-size:32px}h1 span{color:var(--blue)}
+header p{color:var(--mute);margin:0 0 14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:13px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+textarea,input{width:100%;font:inherit;padding:10px;border:1px solid #8c8c8c;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:240px;resize:vertical}
+#imgp{min-height:110px}
+label{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--blue);border-radius:24px;padding:9px 18px;background:#fff;color:var(--blue);cursor:pointer;text-decoration:none;display:inline-block}
+button.main{background:var(--blue);color:#fff}button.main:hover{background:var(--dark)}button:disabled{opacity:.5}
+.big{width:100%;font-size:18px;padding:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.meta{font-size:13px;color:var(--mute);margin-top:8px}
+a{color:var(--blue)}
+#status{color:var(--dark);min-height:22px;margin:0 0 10px;font-weight:600}
+summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Post</h1><p>One click: a LinkedIn post built on a live trend, plus a Gemini image prompt.</p></header>
+
+<button class="main big" id="go">✨ Create a post</button>
+<div id="status" role="status" style="margin-top:10px"></div>
+
+<div id="out" hidden>
+<section>
+<h2>1. LinkedIn post</h2>
+<textarea id="post"></textarea>
+<div class="row"><button class="main" id="cpost">Copy post</button><a class="btn" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Open LinkedIn</a></div>
+<div class="meta" id="trend"></div>
+</section>
+<section>
+<h2>2. Image prompt for Gemini</h2>
+<textarea id="imgp"></textarea>
+<div class="row"><button class="main" id="cimg">Copy image prompt</button><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a></div>
+</section>
+</div>
+
+<section>
+<details><summary>Your details (optional)</summary>
+<label>Who you are<input id="role" placeholder="Founder of a web design startup"></label>
+<label>Audience<input id="audience" placeholder="Small business owners"></label>
+<label>Topics (comma separated)<input id="topics" value="small business, AI, marketing"></label>
+<label>A real experience to mention (optional)<input id="story" placeholder="Something that actually happened to you"></label>
+</details>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const say=t=>$('status').textContent=t;
+const any=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pw_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pw_'+k,JSON.stringify(v))}catch{}}};
+const FIELDS=['role','audience','topics','story'];
+const saved=store.get('prefs',{});
+FIELDS.forEach(f=>{if(saved[f]!=null)$(f).value=saved[f];$(f).addEventListener('input',()=>store.set('prefs',Object.fromEntries(FIELDS.map(x=>[x,$(x).value]))))});
+
+const topicList=()=>$('topics').value.split(',').map(s=>s.trim()).filter(Boolean);
+async function getJSON(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+
+const SOURCES=[
+ async()=>{const q=topicList().slice(0,4).map(t=>`"${t}"`);if(!q.length)return[];
+  const query=(q.length>1?`(${q.join(' OR ')})`:q[0])+' sourcelang:english';
+  const d=await getJSON('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=15&timespan=2d&sort=hybridrel&query='+encodeURIComponent(query));
+  return(d.articles||[]).map(a=>({title:a.title,url:a.url}))},
+ async()=>{const d=await getJSON('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=15');
+  return d.hits.map(h=>({title:h.title,url:'https://news.ycombinator.com/item?id='+h.objectID}))},
+ async()=>{const d=await getJSON('https://dev.to/api/articles?top=2&per_page=10');
+  return d.map(a=>({title:a.title,url:a.url}))}
+];
+// skip sad or violent headlines: never use tragedies as marketing hooks
+const SAD=/\b(kill|killed|dead|death|dies|died|shooting|shot|murder|war|attack|crash|bomb|terror|rape|abuse|suicide|victim|massacre|hostage|disaster)\b/i;
+let pool=[];
+async function loadTrends(){
+ const res=await Promise.allSettled(SOURCES.map(f=>f()));
+ pool=res.flatMap(r=>r.status==='fulfilled'?r.value:[]).filter(t=>t.title&&t.title.length>15&&t.title.length<130&&!SAD.test(t.title));
+ const words=topicList().map(w=>w.toLowerCase());
+ const hit=t=>words.some(w=>t.title.toLowerCase().includes(w));
+ const matching=pool.filter(hit);
+ if(matching.length>=3)pool=matching.concat(pool.filter(t=>!hit(t)).slice(0,3));
+}
+const clean=s=>s.replace(/\s+/g,' ').replace(/\s[-|–]\s[^-|–]{2,30}$/,'').trim();
+
+const TEMPLATES=[
+ (x,a,t)=>`Everyone is talking about "${x}".\n\nHere is the take I rarely see:\n\nThe people who win with this won't be the loudest. They'll be the ones who try it first, on something small.\n\nIf you work with ${a}, ask yourself this week:\n→ What would this change for my customers?\n→ What is the smallest test I can run in 7 days?\n→ What will I stop doing to make room for it?\n\nWhich one would you start with?\n\n#${tag(t[0])} #${tag(t[1])} #Trends`,
+ (x,a,t)=>`Hot take: "${x}" is not really about the headline.\n\nIt's about a habit.\n\nEvery trend rewards the people who:\n1. Notice early\n2. Test cheaply\n3. Keep what works and drop the rest\n\nThat is true in ${t[0]}, and it will be true next year too.\n\nWhat is the last thing you tested before everyone else did?\n\n#${tag(t[0])} #${tag(t[1])} #Growth`,
+ (x,a,t)=>`Myth: you have to react to every trend.\n\nReality: you only have to react to the ones that touch ${a}.\n\nToday's example: "${x}".\n\nMy 3-question filter:\n→ Does it change what my customers need?\n→ Is it fact, or just noise?\n→ Can I do something useful with it by Friday?\n\nIf the answer is "no" three times, I let it pass.\n\nHow do you decide what deserves your attention?\n\n#${tag(t[0])} #Strategy #${tag(t[1])}`,
+ (x,a,t)=>`I read "${x}" this morning and kept thinking about one thing:\n\nSomeone in ${t[0]} is already using this to save time or win a customer.\n\nThe gap between "I read about it" and "I tried it" is where most opportunities disappear.\n\nSo here is my challenge to you:\nPick one idea from today's news.\nTry it on one small task.\nTell someone what happened.\n\nWhat will you try?\n\n#${tag(t[0])} #${tag(t[1])} #Action`,
+ (x,a,t)=>`Three lessons for ${a} from today's headline: "${x}"\n\n1. Speed beats perfection. A rough test now teaches more than a perfect plan later.\n2. Your customers don't care about the trend. They care about the result.\n3. Write down what you learn. Future you will thank you.\n\nWhich of the three do you need most right now?\n\n#${tag(t[0])} #${tag(t[1])} #Lessons`,
+ (x,a,t)=>`Unpopular opinion:\n\nMost advice about "${x}" is written for people who are not you.\n\nIf you serve ${a}, the useful questions are simpler:\n→ What problem do they have today?\n→ Does this make it easier or harder to solve?\n→ What can I say or do about it in plain words?\n\nStart there. The rest is noise.\n\nAgree or disagree?\n\n#${tag(t[0])} #${tag(t[1])} #Leadership`,
+ (x,a,t)=>`A simple way to use the news in ${t[0]}:\n\nStep 1: Find one headline. Today: "${x}".\nStep 2: Ask "so what for ${a}?"\nStep 3: Turn the answer into one helpful post, email or call.\n\nTen minutes. No special tools.\n\nThe trend gets your attention. What you do with it builds trust.\n\nWhat's your favourite way to turn news into action?\n\n#${tag(t[0])} #${tag(t[1])} #Marketing`,
+ (x,a,t)=>`What if "${x}" is a sign, not a story?\n\nA sign that ${a} are about to expect something new.\n\nWhen expectations change, three things follow:\n→ Old ways of working feel slow\n→ New questions appear\n→ The people who answer first earn trust\n\nBe the one who answers first.\n\nWhat is a question your customers will ask you next?\n\n#${tag(t[0])} #${tag(t[1])} #Future`
+];
+const tag=s=>(s||'Ideas').replace(/[^A-Za-z0-9]+/g,' ').trim().split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join('')||'Ideas';
+
+const STYLES=['bright editorial photo','flat vector illustration','3D clay render','bold poster with large shapes and no text','hand-drawn ink sketch with a blue accent'];
+function imagePrompt(x,a){
+ return `Create an image: ${any(STYLES)}, 4:5 portrait, a visual metaphor for the idea "${x}", aimed at ${a}. One clear subject, LinkedIn-blue and white palette, generous empty space, no text, no logos, no real people.`;
+}
+
+async function create(){
+ $('go').disabled=true;
+ if(!pool.length){say('Loading live trends…');await loadTrends()}
+ const t=pool.length?pool.splice(Math.floor(Math.random()*pool.length),1)[0]:{title:any(topicList().length?topicList():['small business']),url:''};
+ const x=clean(t.title),a=($('audience').value.trim()||'professionals').replace(/\.$/,''),topics=topicList();
+ const tp=topics.length>1?topics:[topics[0]||'Business','Ideas'];
+ let post=any(TEMPLATES)(x,a,tp);
+ const story=$('story').value.trim(),role=$('role').value.trim();
+ if(story)post=post.replace(/\n\n#/,`\n\nFrom my own experience: ${story}\n\n#`);
+ if(role)post=post.replace(/\n\n#/,`\n\n— ${role}\n\n#`);
+ $('post').value=post;
+ $('imgp').value=imagePrompt(x,a);
+ $('trend').replaceChildren(document.createTextNode('Built on: '+x+' '));
+ if(/^https:\/\//.test(t.url)){const l=document.createElement('a');l.href=t.url;l.target='_blank';l.rel='noopener';l.textContent='(source)';$('trend').append(l)}
+ $('out').hidden=false;$('go').textContent='✨ Create another post';
+ say('Ready. Copy the post and the image prompt. Check the facts before you publish.');
+ $('go').disabled=false;
+ $('out').scrollIntoView({behavior:'smooth'});
+}
+async function copy(id,msg){
+ const v=$(id).value;
+ try{await navigator.clipboard.writeText(v)}catch{$(id).select();document.execCommand('copy')}
+ say(msg);
+}
+$('go').onclick=create;
+$('cpost').onclick=()=>copy('post','Post copied. Paste it into LinkedIn.');
+$('cimg').onclick=()=>copy('imgp','Image prompt copied. Paste it into Gemini.');
+loadTrends();
+</script>
+</body>
+</html>

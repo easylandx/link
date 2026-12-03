@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark</title>
+<style>
+  :root {
+    --linkedin: #0A66C2;
+    --linkedin-dark: #004182;
+    --bg: #f3f2ef;
+    --card: #ffffff;
+    --text: #191919;
+    --muted: #666;
+    --border: #e0e0e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px;
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  h1 {
+    color: var(--linkedin);
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 14px 0 5px;
+  }
+  select, input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    background: #fff;
+  }
+  .btn {
+    background: var(--linkedin);
+    color: white;
+    border: none;
+    border-radius: 28px;
+    padding: 14px 28px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--linkedin-dark); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--linkedin);
+    border: 2px solid var(--linkedin);
+    margin-top: 10px;
+  }
+  .btn-secondary:hover {
+    background: var(--linkedin);
+    color: white;
+  }
+  .result {
+    display: none;
+  }
+  .result.show { display: block; }
+  .section-title {
+    font-weight: 700;
+    color: var(--linkedin);
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+  .post-text, .prompt-text {
+    background: #f8f8f8;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    white-space: pre-wrap;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    min-height: 100px;
+  }
+  .copy-btn {
+    background: var(--linkedin);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+  }
+  .copy-btn:hover { background: var(--linkedin-dark); }
+  .copied {
+    background: #057642 !important;
+  }
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Spark</h1>
+  <p class="subtitle">One click → high-engagement LinkedIn post + Gemini image prompt</p>
+
+  <div class="card">
+    <label>Industry</label>
+    <select id="industry">
+      <option value="tech">Tech / AI</option>
+      <option value="marketing">Marketing</option>
+      <option value="sales">Sales</option>
+      <option value="leadership">Leadership</option>
+      <option value="general" selected>General</option>
+    </select>
+
+    <label>Tone</label>
+    <select id="tone">
+      <option value="vulnerable">Vulnerable & Authentic</option>
+      <option value="inspirational" selected>Inspirational</option>
+      <option value="professional">Professional</option>
+      <option value="humorous">Lightly Humorous</option>
+    </select>
+
+    <button class="btn" id="generateBtn">⚡ Generate Post</button>
+    <button class="btn btn-secondary" id="randomBtn">🎲 Randomize</button>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="section-title">1. LinkedIn Post (copy this)</div>
+    <div class="post-text" id="postText"></div>
+    <button class="copy-btn" onclick="copyText('postText', this)">Copy Post</button>
+
+    <br><br>
+
+    <div class="section-title">2. Gemini Image Prompt (copy this)</div>
+    <div class="prompt-text" id="promptText"></div>
+    <button class="copy-btn" onclick="copyText('promptText', this)">Copy Image Prompt</button>
+  </div>
+
+  
+</div>
+
+<script>
+const industries = {
+  tech: ["AI agents", "building in public", "career growth", "authenticity"],
+  marketing: ["personal brand", "content that feels human", "LinkedIn growth"],
+  sales: ["outbound", "rejection", "real relationships"],
+  leadership: ["vulnerability", "leading through change", "career decisions"],
+  general: ["career growth", "authenticity", "personal development", "lessons learned"]
+};
+
+const hooks = [
+  "Yesterday I almost quit.",
+  "I still remember the exact moment everything shifted.",
+  "Three years ago I was completely wrong about this.",
+  "I got a message at 11:47 pm that changed everything.",
+  "I’ve been thinking a lot about this lately.",
+  "Something unexpected happened this week."
+];
+
+const lessons = {
+  vulnerable: "The moment I started sharing the messy middle instead of only the wins, everything changed.",
+  inspirational: "You don’t need a perfect story. You need an honest one. The market is hungry for real in 2026.",
+  professional: "The highest-performing content this year shares one trait: it could only have been written by someone who lived it.",
+  humorous: "Turns out the algorithm has better taste than half the growth hacks we were sold."
+};
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function generate() {
+  const industry = document.getElementById("industry").value;
+  const tone = document.getElementById("tone").value;
+  const topic = pick(industries[industry]);
+
+  const hook = pick(hooks);
+  
+  const body = `It wasn’t dramatic. Just a quiet realization while working on ${topic}.\n\nI had been doing the “smart” thing for months — following the playbooks and sounding professional. And I was completely drained.`;
+
+  const lesson = lessons[tone];
+  const cta = pick([
+    "What was a quiet moment that changed your direction? I’d love to read it.",
+    "If this hit home, drop a 🔥 or share your version below.",
+    "Save this if you needed the reminder."
+  ]);
+
+  const tags = `#${topic.replace(/\s+/g,'')} #CareerGrowth #Authenticity #LinkedIn`;
+
+  const post = `${hook}\n\n${body}\n\n${lesson}\n\n${cta}\n\n${tags}`;
+
+  const prompt = `Photorealistic professional photograph, natural lighting, shallow depth of field, authentic emotion, LinkedIn aesthetic. A thoughtful professional looking reflective yet hopeful, soft natural light, genuine expression that matches a personal story about ${topic}. Clean composition, high emotional resonance, no text overlays, perfect for LinkedIn post, 4k`;
+
+  document.getElementById("postText").innerText = post;
+  document.getElementById("promptText").innerText = prompt;
+  document.getElementById("result").classList.add("show");
+}
+
+function copyText(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.innerText;
+    btn.innerText = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.innerText = original;
+      btn.classList.remove("copied");
+    }, 1500);
+  });
+}
+
+document.getElementById("generateBtn").addEventListener("click", generate);
+
+document.getElementById("randomBtn").addEventListener("click", () => {
+  const inds = ["tech","marketing","sales","leadership","general"];
+  const tones = ["vulnerable","inspirational","professional","humorous"];
+  document.getElementById("industry").value = pick(inds);
+  document.getElementById("tone").value = pick(tones);
+  generate(); // also generate immediately
+});
+</script>
+</body>
+</html>

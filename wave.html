@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave</title>
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --surface: #ffffff;
+    --text: #191919;
+    --muted: #666666;
+    --primary: #0a66c2;
+    --primary-hover: #004182;
+    --border: #e0e0e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+  p.subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin: 12px 0 6px; }
+  input, textarea {
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+    font-size: 0.95rem; background: #fafafa;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.95rem; background: #fafafa; }
+  
+  .btn {
+    background: var(--primary); color: white; border: none; border-radius: 24px;
+    padding: 12px 20px; font-weight: 700; font-size: 1rem; cursor: pointer;
+    width: 100%; margin-top: 16px; transition: background 0.15s;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn-outline {
+    background: transparent; color: var(--primary); border: 2px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary); color: white; }
+
+  .output-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-top: 16px;
+  }
+  .post-text {
+    white-space: pre-wrap; font-size: 1rem; line-height: 1.55; margin-bottom: 16px;
+    padding: 12px; background: #f9fafb; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .prompt-box {
+    background: #e8f4fd; border-left: 4px solid var(--primary);
+    padding: 12px; border-radius: 0 8px 8px 0; font-size: 0.9rem; margin-bottom: 16px;
+  }
+  .actions { display: flex; gap: 10px; }
+</style>
+</head>
+<body>
+
+  <h1>Wave</h1>
+  <p class="subtitle">Click. Copy text and Gemini prompt. Post to LinkedIn.</p>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <label style="margin:0;">What are you posting about?</label>
+      <button class="btn btn-outline" style="width:auto; padding:4px 10px; font-size:0.8rem; margin-top:0;" id="randomBtn">🎲 Random Topic</button>
+    </div>
+    <input type="text" id="topic" value="Building single-file AI web utilities as a solo maker">
+
+    <label>Your Quick Experience or Angle (optional)</label>
+    <textarea id="story" placeholder="E.g., Yesterday a user pointed out a bug at 11pm..."></textarea>
+
+    <div class="row">
+      <div>
+        <label>Tone</label>
+        <select id="tone">
+          <option value="Candid & Grounded">Candid & Grounded</option>
+          <option value="Sharp & Direct">Sharp & Direct</option>
+          <option value="Warm & Inspiring">Warm & Inspiring</option>
+        </select>
+      </div>
+      <div>
+        <label>Language</label>
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn" id="generateBtn">⚡ Generate Post & Image Prompt</button>
+  </div>
+
+  <div id="resultContainer" hidden>
+    <div class="output-box">
+      <label style="margin-top:0; color:var(--primary); font-weight:700;">1. LinkedIn Post Text (Click Copy)</label>
+      <div class="post-text" id="postOutput"></div>
+      <button class="btn btn-outline" id="copyPostBtn">📋 Copy LinkedIn Post</button>
+
+      <label style="margin-top:20px; color:var(--primary); font-weight:700;">2. Gemini Image Prompt (Paste into Gemini to get image)</label>
+      <div class="prompt-box" id="promptOutput"></div>
+      <button class="btn btn-outline" id="copyPromptBtn">📋 Copy Image Prompt</button>
+    </div>
+  </div>
+
+<script>
+const TOPICS = [
+  "Why single-file web apps beat bloated software stacks",
+  "The shift from generic AI prompts to custom autonomous utilities",
+  "What 30 years in software taught me about simplicity",
+  "Building in public without the usual hype",
+  "Managing energy instead of time as a solo maker"
+];
+
+const STORIES = [
+  "Yesterday I stripped out half our code and the app ran twice as fast.",
+  "A user asked for a simple feature that took 10 minutes to code. Best feedback all week.",
+  "Stepping away from complex frameworks changed how I build everything."
+];
+
+document.getElementById("randomBtn").onclick = () => {
+  document.getElementById("topic").value = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  document.getElementById("story").value = STORIES[Math.floor(Math.random() * STORIES.length)];
+};
+
+document.getElementById("generateBtn").onclick = () => {
+  const topic = document.getElementById("topic").value.trim() || "Building in public";
+  const story = document.getElementById("story").value.trim();
+  const lang = document.getElementById("lang").value;
+  const tone = document.getElementById("tone").value;
+
+  let post = "";
+  let prompt = "";
+
+  if (lang === "es") {
+    const detail = story || "Cuando simplificas las cosas y te centras en lo que de verdad importa, todo fluye mejor.";
+    post = `Llevo días pensando en esto: ${topic}.
+
+${detail}
+
+La clave no es añadir más complejidad, sino quitar lo que sobra.
+
+¿Cómo lo estás enfocando tú en tu proyecto?
+
+#IndieMaker #Desarrollo #Productividad`;
+
+    prompt = `Editorial documentary photo illustrating "${topic}", natural lighting, clean minimal desk setup, authentic atmosphere, no text overlays, high-end LinkedIn visual.`;
+  } else {
+    const detail = story || "When you strip away the noise and focus on what actually works, everything speeds up.";
+    post = `I can't stop thinking about this shift: ${topic}.
+
+${detail}
+
+The secret isn't adding more complexity. It's ruthlessly removing what doesn't matter.
+
+What's one thing you simplified this week?
+
+#IndieMaker #BuildInPublic #Productivity #Software`;
+
+    prompt = `Editorial documentary photo illustrating "${topic}", natural lighting, clean minimal workspace, authentic atmosphere, no text overlays, high-end LinkedIn visual.`;
+  }
+
+  document.getElementById("postOutput").innerText = post;
+  document.getElementById("promptOutput").innerText = prompt;
+  document.getElementById("resultContainer").hidden = false;
+  document.getElementById("resultContainer").scrollIntoView({ behavior: 'smooth' });
+};
+
+document.getElementById("copyPostBtn").onclick = () => {
+  navigator.clipboard.writeText(document.getElementById("postOutput").innerText);
+  const btn = document.getElementById("copyPostBtn");
+  btn.textContent = "✓ Copied Post!";
+  setTimeout(() => btn.textContent = "📋 Copy LinkedIn Post", 1500);
+};
+
+document.getElementById("copyPromptBtn").onclick = () => {
+  navigator.clipboard.writeText(document.getElementById("promptOutput").innerText);
+  const btn = document.getElementById("copyPromptBtn");
+  btn.textContent = "✓ Copied Prompt!";
+  setTimeout(() => btn.textContent = "📋 Copy Image Prompt", 1500);
+};
+</script>
+</body>
+</html>
