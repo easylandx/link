@@ -23,11 +23,17 @@ button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18
 iframe{width:100%;height:75vh;border:1px solid #b6c5d6;border-radius:12px;background:#fff}
 #dl,#pub{margin:0 8px 8px 0}
 #pubmsg{margin:0 0 10px;overflow-wrap:anywhere}
+#info{position:absolute;left:12px;top:12px;width:42px;height:42px;padding:0;border-radius:50%;background:#ffd21f;color:#1d2226;font:700 italic 24px Georgia,serif}
+#help{width:min(520px,calc(100% - 32px));max-height:85vh;border:0;border-top:10px solid #ffd21f;border-radius:16px;padding:20px;background:#fff;color:#1d2226}
+#help::backdrop{background:rgba(10,102,194,.35)}
+#help h2{margin-top:0;color:#0a66c2}
+#help .one{background:#fff6c7;border-radius:12px;padding:4px 14px}
 footer{background:#dce6f1;text-align:center;padding:16px}
 </style>
 </head>
 <body>
 <header>
+<button id="info" type="button" aria-haspopup="dialog">i</button>
 <button id="lang" type="button">ES</button>
 <h1>LinkPro</h1>
 <p data-t="tag"></p>
@@ -46,6 +52,7 @@ footer{background:#dce6f1;text-align:center;padding:16px}
 <iframe id="preview" title="Preview" sandbox="allow-popups"></iframe>
 </section>
 </main>
+<dialog id="help" aria-labelledby="helpTitle"><div id="helpText"></div><form method="dialog"><button id="helpClose"></button></form></dialog>
 <footer>© <a href="https://easylandx.github.io">EasyLandX</a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -53,6 +60,19 @@ footer{background:#dce6f1;text-align:center;padding:16px}
 const T={
 en:{publish:"🚀 Publish",public:"Publishes to your own free Netlify account. The page will be public, including any email or phone on it.",busy:"Publishing…",live:"Your page is live:",manage:"Manage it in Netlify",perr:"Publishing failed. Please try again.",hosted:"Publishing only works at",denied:"Netlify access was not granted.",noname:"Add your name first.",tag:"Turn your LinkedIn profile into a one-page website",drop:"📄 Drag your LinkedIn PDF here, or tap to upload",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",notpdf:"Please use a PDF file.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",yours:"Your Name"},
 es:{publish:"🚀 Publicar",public:"Se publica en tu propia cuenta gratuita de Netlify. La página será pública, incluidos el correo y el teléfono que pongas.",busy:"Publicando…",live:"Tu página está publicada:",manage:"Gestiónala en Netlify",perr:"No se pudo publicar. Inténtalo de nuevo.",hosted:"Solo se puede publicar desde",denied:"No se concedió acceso a Netlify.",noname:"Primero añade tu nombre.",tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"📄 Arrastra aquí tu PDF de LinkedIn o toca para subirlo",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",notpdf:"Usa un archivo PDF.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",yours:"Tu nombre"}};
+const HELP={
+en:{label:"Help",close:"Got it",html:`<h2 id="helpTitle">What is LinkPro?</h2>
+<p>LinkPro turns your LinkedIn profile into your own one-page website, with no coding or design work.</p>
+<ol><li>Drop in your LinkedIn PDF, or fill in the fields.</li><li>Check the text and pick your colours.</li><li>Publish it, or download the file.</li></ol>
+<div class="one"><h3>🚀 One-click publishing</h3><p>Press <b>Publish</b> and your page goes online with a link you can share. The first time, you sign up or log in to Netlify (free, within its plan limits) and allow access. While the tab stays open, publishing again is one click.</p></div>
+<h3>Why it's convenient</h3>
+<ul><li><b>The link is yours:</b> the site lives in your own Netlify account, where you can rename it, delete it or add your domain.</li><li><b>Easy updates:</b> change your text and publish again.</li><li><b>Private until you publish:</b> your PDF is read in your browser and never uploaded.</li><li><b>Ready to share:</b> add the link to your LinkedIn profile, email signature or CV.</li></ul>`},
+es:{label:"Ayuda",close:"Entendido",html:`<h2 id="helpTitle">¿Qué es LinkPro?</h2>
+<p>LinkPro convierte tu perfil de LinkedIn en tu propia web de una página, sin programar ni diseñar.</p>
+<ol><li>Arrastra tu PDF de LinkedIn o rellena los campos.</li><li>Revisa el texto y elige los colores.</li><li>Publícala o descarga el archivo.</li></ol>
+<div class="one"><h3>🚀 Publica con un clic</h3><p>Pulsa <b>Publicar</b> y tu página estará en internet con un enlace para compartir. La primera vez te registras o entras en Netlify (gratis, con los límites de su plan) y das permiso. Mientras la pestaña siga abierta, volver a publicar es un solo clic.</p></div>
+<h3>Por qué es tan cómodo</h3>
+<ul><li><b>El enlace es tuyo:</b> la web está en tu cuenta de Netlify, donde puedes renombrarla, borrarla o añadir tu dominio.</li><li><b>Actualizar es fácil:</b> cambia el texto y vuelve a publicar.</li><li><b>Privado hasta que publicas:</b> el PDF se lee en tu navegador y nunca se sube.</li><li><b>Lista para compartir:</b> añade el enlace a tu perfil de LinkedIn, firma de correo o CV.</li></ul>`}};
 const THEMES={"LinkedIn blue":["#dce6f1","#f4f2ee","#ffffff","#0a66c2"],"Coral & mint":["#ffd9cc","#e8f7f4","#fff6e9","#c2410c"],"Sky & lilac":["#d6ecff","#f1ecff","#ffffff","#4338ca"],"Lime & peach":["#e6f6c9","#ffe8d6","#f7fdf0","#3f6212"],"Rose & aqua":["#ffdbe8","#dcf7fa","#fff5f8","#be185d"]};
 const FIELDS=["name","headline","location","about","skills","experience","education","email","phone","linkedin"];
 const LONG=["about","skills","experience","education"];
@@ -68,6 +88,9 @@ function buildForm(){
   +`<label for="theme">${t.theme}</label><select id="theme" name="theme">${Object.keys(THEMES).map(k=>`<option${k===data.theme?" selected":""}>${esc(k)}</option>`).join("")}</select>`;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   $("#lang").textContent=lang==="en"?"ES":"EN";
+  $("#helpText").innerHTML=HELP[lang].html;
+  $("#helpClose").textContent=HELP[lang].close;
+  $("#info").setAttribute("aria-label",HELP[lang].label);
   document.documentElement.lang=lang;
 }
 
@@ -238,6 +261,7 @@ async function publish(canSignIn){
     msg(T[lang].perr);
   }finally{$("#pub").disabled=false}
 }
+$("#info").onclick=()=>{$("#help").showModal();$("#help").scrollTop=0};
 $("#pub").onclick=()=>publish(true);
 
 /* coming back from Netlify */
