@@ -39,6 +39,7 @@ button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18
 #drop input{display:none}
 #drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;padding:28px 20px;font-size:1.25rem;line-height:1.35}
 #drop::before{content:"📄";font-size:3.2rem;line-height:1}
+#photorow{display:flex;align-items:center;gap:10px}#photorow img{width:56px;height:56px;border-radius:50%;object-fit:cover}#photorow input{flex:1;min-width:0}#nophoto{padding:6px 12px;font-size:.85rem}
 #status{min-height:1.5em;font-size:.9rem;margin:8px 0}
 iframe{width:100%;height:75vh;border:1px solid #b6c5d6;border-radius:12px;background:#fff}
 #dl,#pub{margin:0 8px 8px 0}
@@ -107,12 +108,12 @@ footer a{color:#ffd21f}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 const T={
-en:{share:"Turn your LinkedIn profile into a website with LinkPro:",sharelabel:"Share on WhatsApp",address:"Your page address (optional)",addrhint:"Leave it empty to use your name. Changing it later stops the old link working.",taken:"That address is already taken. Try another one.",publish:"🚀 Publish",public:"Publishes to your own free Netlify account. The page will be public, including any email or phone on it.",busy:"Publishing…",live:"Your page is published:",private:"New Netlify accounts keep sites private. If only you can see it, do this once:",makepublic:"Make it public",manage:"Manage it in Netlify",perr:"Publishing failed. Please try again.",hosted:"Publishing only works at",denied:"Netlify access was not granted.",noname:"Add your name first.",tag:"Turn your LinkedIn profile into a one-page website",drop:"Drag your LinkedIn PDF here, or tap to upload",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",notpdf:"Please use a PDF file.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",yours:"Your Name"},
-es:{share:"Convierte tu perfil de LinkedIn en una web con LinkPro:",sharelabel:"Compartir por WhatsApp",address:"Dirección de tu página (opcional)",addrhint:"Déjala vacía para usar tu nombre. Si la cambias después, el enlace anterior deja de funcionar.",taken:"Esa dirección ya está ocupada. Prueba con otra.",publish:"🚀 Publicar",public:"Se publica en tu propia cuenta gratuita de Netlify. La página será pública, incluidos el correo y el teléfono que pongas.",busy:"Publicando…",live:"Tu página está publicada:",private:"Las cuentas nuevas de Netlify dejan las webs en privado. Si solo la ves tú, haz esto una vez:",makepublic:"Hazla pública",manage:"Gestiónala en Netlify",perr:"No se pudo publicar. Inténtalo de nuevo.",hosted:"Solo se puede publicar desde",denied:"No se concedió acceso a Netlify.",noname:"Primero añade tu nombre.",tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"Arrastra aquí tu PDF de LinkedIn o toca para subirlo",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",notpdf:"Usa un archivo PDF.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",yours:"Tu nombre"}};
+en:{photo:"Photo (optional)",nophoto:"Remove",badphoto:"Couldn't read that image. Try a JPG or PNG.",made:"Made with",share:"Turn your LinkedIn profile into a website with LinkPro:",sharelabel:"Share on WhatsApp",address:"Your page address (optional)",addrhint:"Leave it empty to use your name. Changing it later stops the old link working.",taken:"That address is already taken. Try another one.",publish:"🚀 Publish",public:"Publishes to your own free Netlify account. The page will be public, including any email or phone on it.",busy:"Publishing…",live:"Your page is published:",private:"New Netlify accounts keep sites private. If only you can see it, do this once:",makepublic:"Make it public",manage:"Manage it in Netlify",perr:"Publishing failed. Please try again.",hosted:"Publishing only works at",denied:"Netlify access was not granted.",noname:"Add your name first.",tag:"Turn your LinkedIn profile into a one-page website",drop:"Drag your LinkedIn PDF here, or tap to upload",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",notpdf:"Please use a PDF file.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",yours:"Your Name"},
+es:{photo:"Foto (opcional)",nophoto:"Quitar",badphoto:"No se pudo leer la imagen. Prueba con un JPG o PNG.",made:"Creada con",share:"Convierte tu perfil de LinkedIn en una web con LinkPro:",sharelabel:"Compartir por WhatsApp",address:"Dirección de tu página (opcional)",addrhint:"Déjala vacía para usar tu nombre. Si la cambias después, el enlace anterior deja de funcionar.",taken:"Esa dirección ya está ocupada. Prueba con otra.",publish:"🚀 Publicar",public:"Se publica en tu propia cuenta gratuita de Netlify. La página será pública, incluidos el correo y el teléfono que pongas.",busy:"Publicando…",live:"Tu página está publicada:",private:"Las cuentas nuevas de Netlify dejan las webs en privado. Si solo la ves tú, haz esto una vez:",makepublic:"Hazla pública",manage:"Gestiónala en Netlify",perr:"No se pudo publicar. Inténtalo de nuevo.",hosted:"Solo se puede publicar desde",denied:"No se concedió acceso a Netlify.",noname:"Primero añade tu nombre.",tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"Arrastra aquí tu PDF de LinkedIn o toca para subirlo",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",notpdf:"Usa un archivo PDF.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",yours:"Tu nombre"}};
 const HELP={
 en:{label:"Help",close:"Got it",html:`<h2 id="helpTitle">What is LinkPro?</h2>
 <p>LinkPro turns your LinkedIn profile into your own one-page website, with no coding or design work.</p>
-<ol><li>Drop in your LinkedIn PDF, or fill in the fields.</li><li>Check the text and pick your colours.</li><li>Publish it, or download the file.</li></ol>
+<ol><li>Drop in your LinkedIn PDF, or fill in the fields.</li><li>Check the text, add a photo and pick your colours.</li><li>Publish it, or download the file.</li></ol>
 <div class="one"><h3>🚀 Publishing</h3><p>Press <b>Publish</b>. The first time, sign up or log in to Netlify (free) and allow access. The site is created in <b>your own account</b>. While the tab stays open, publishing again is one click.</p></div>
 <details><summary>Choose your page address</summary><p>Type it before publishing, for example <b>ana-web</b>.netlify.app. Leave it empty to use your name. If an address is taken, try another. Changing it later renames your site and the old link stops working.</p><p>For your own domain, such as anaruiz.com, buy one and add it in Netlify through <b>Manage it in Netlify</b>.</p></details>
 <details><summary>Only you can see your page?</summary><p>New Netlify accounts keep sites private. After publishing, tap <b>Make it public</b> and choose <b>Public</b>. To make future sites public automatically, go in Netlify to <b>Team settings → General → Visitor access</b>.</p><p>Check your link in a private window: it should open without signing in.</p></details>
@@ -122,7 +123,7 @@ en:{label:"Help",close:"Got it",html:`<h2 id="helpTitle">What is LinkPro?</h2>
 <p>Once it's live, add the link to your LinkedIn profile, email signature or CV.</p>`},
 es:{label:"Ayuda",close:"Entendido",html:`<h2 id="helpTitle">¿Qué es LinkPro?</h2>
 <p>LinkPro convierte tu perfil de LinkedIn en tu propia web de una página, sin programar ni diseñar.</p>
-<ol><li>Arrastra tu PDF de LinkedIn o rellena los campos.</li><li>Revisa el texto y elige los colores.</li><li>Publícala o descarga el archivo.</li></ol>
+<ol><li>Arrastra tu PDF de LinkedIn o rellena los campos.</li><li>Revisa el texto, añade una foto y elige los colores.</li><li>Publícala o descarga el archivo.</li></ol>
 <div class="one"><h3>🚀 Publicar</h3><p>Pulsa <b>Publicar</b>. La primera vez, regístrate o entra en Netlify (gratis) y da permiso. La web se crea en <b>tu propia cuenta</b>. Mientras la pestaña siga abierta, volver a publicar es un solo clic.</p></div>
 <details><summary>Elige la dirección de tu página</summary><p>Escríbela antes de publicar, por ejemplo <b>ana-web</b>.netlify.app. Déjala vacía para usar tu nombre. Si está ocupada, prueba otra. Si la cambias después, tu web se renombra y el enlace anterior deja de funcionar.</p><p>Para un dominio propio, como anaruiz.com, cómpralo y añádelo en Netlify desde <b>Gestiónala en Netlify</b>.</p></details>
 <details><summary>¿Solo tú ves tu página?</summary><p>Las cuentas nuevas de Netlify dejan las webs en privado. Después de publicar, toca <b>Hazla pública</b> y elige <b>Public</b>. Para que las próximas sean públicas, ve en Netlify a <b>Team settings → General → Visitor access</b>.</p><p>Prueba el enlace en una ventana privada: debe abrirse sin iniciar sesión.</p></details>
@@ -153,7 +154,7 @@ function shareLink(){
 }
 function buildForm(){
   const t=T[lang];
-  $("#form").innerHTML=FIELDS.map(f=>`<label for="${f}">${t[f]}</label>`+(LONG.includes(f)?`<textarea id="${f}" name="${f}">${esc(data[f])}</textarea>`:`<input id="${f}" name="${f}" value="${esc(data[f])}">`)).join("")
+  $("#form").innerHTML=`<label for="photo">${t.photo}</label><div id="photorow">${data.photo?`<img src="${esc(data.photo)}" alt="">`:""}<input id="photo" type="file" accept="image/*">${data.photo?`<button id="nophoto" type="button">${t.nophoto}</button>`:""}</div>`+FIELDS.map(f=>`<label for="${f}">${t[f]}</label>`+(LONG.includes(f)?`<textarea id="${f}" name="${f}">${esc(data[f])}</textarea>`:`<input id="${f}" name="${f}" value="${esc(data[f])}">`)).join("")
   +`<label for="theme">${t.theme}</label><select id="theme" name="theme">${Object.keys(THEMES).map(k=>`<option${k===data.theme?" selected":""}>${esc(k)}</option>`).join("")}</select>`;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   $("#lang").textContent=lang==="en"?"ES":"EN";
@@ -164,28 +165,77 @@ function buildForm(){
   $("#address").value=data.address||"";placeholder();shareLink();
 }
 
-function page(){
-  const t=T[lang],[a,b,c,ink]=THEMES[data.theme];
+const initials=()=>(data.name||"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase()||"★";
+const summary=()=>{const t=(data.headline||data.about||"").replace(/\s+/g," ").trim();return t.length>160?t.slice(0,157).trim()+"…":t};
+/* siteUrl and card are only known when publishing: they give shared links a preview image */
+function page(siteUrl,card){
+  const t=T[lang],[a,b,c,ink]=THEMES[data.theme],name=data.name||t.yours,desc=summary();
   const sec=(title,body,bg)=>body?`<section style="background:${bg}"><div><h2>${title}</h2>${body}</div></section>`:"";
-  const list=v=>lines(v).length?`<ul>${lines(v).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  const tags=v=>lines(v).length?`<ul class="tags">${lines(v).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  /* "Role · Company · Dates" becomes a bold first part with the rest underneath */
+  const timeline=v=>lines(v).length?`<ol class="line">${lines(v).map(x=>{const [head,...rest]=x.split(" · ");return `<li><b>${esc(head)}</b>${rest.length?`<span>${esc(rest.join(" · "))}</span>`:""}</li>`}).join("")}</ol>`:"";
   const phone=(data.phone||"").replace(/\D/g,"");
   let url=(data.linkedin||"").trim();
   if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
   const btn=(href,label)=>`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
   const links=(data.email?btn("mailto:"+data.email.trim(),"✉ Email"):"")+(phone?btn("https://wa.me/"+phone,"WhatsApp"):"")+(url?btn(url,"LinkedIn"):"");
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(data.name||t.yours)}</title><style>
-body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2b36;background:${c};overflow-wrap:anywhere}
+  const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${ink}"/><text x="32" y="42" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#fff">${esc(initials())}</text></svg>`);
+  const meta=(k,v,attr="property")=>v?`<meta ${attr}="${k}" content="${esc(v)}">`:"";
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title>${meta("description",desc,"name")}${meta("og:type","profile")}${meta("og:title",name)}${meta("og:description",desc)}${siteUrl?meta("og:url",siteUrl+"/"):""}${siteUrl&&card?meta("og:image",siteUrl+"/"+card)+meta("og:image:width","1200")+meta("og:image:height","630")+meta("twitter:card","summary_large_image","name"):""}<link rel="icon" href="${icon}"><style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2b36;background:${c};overflow-wrap:anywhere}
 header,section,footer{padding:40px 20px}header{text-align:center;background:${a}}section>div{max-width:680px;margin:auto}
+.photo{width:148px;height:148px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 20px #0002;margin-bottom:14px}
 h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px}h2{color:${ink};margin-top:0}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}.tags li{background:#fff;border:2px solid ${ink};color:${ink};border-radius:999px;padding:5px 16px;font-weight:600;font-size:.95rem}
+.line{list-style:none;margin:0 0 0 7px;padding:0;border-left:3px solid ${ink}}.line li{position:relative;padding:0 0 22px 24px}.line li:last-child{padding-bottom:0}
+.line li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid ${ink}}
+.line b{display:block;line-height:1.4}.line span{display:block;opacity:.75;font-size:.95rem}
 .btn{display:inline-block;margin:6px;padding:11px 22px;border-radius:999px;background:${ink};color:#fff;text-decoration:none;font-weight:700}
-footer{text-align:center;background:${a};font-size:.9rem}</style></head><body>
-<header><h1>${esc(data.name||t.yours)}</h1><p>${esc(data.headline)}</p><p>${data.location?"📍 "+esc(data.location):""}</p>${links}</header>
+footer{text-align:center;background:${a};font-size:.9rem}footer a{color:${ink};font-weight:700}</style></head><body>
+<header>${data.photo?`<img class="photo" src="${esc(data.photo)}" alt="${esc(name)}">`:""}<h1>${esc(name)}</h1><p>${esc(data.headline)}</p><p>${data.location?"📍 "+esc(data.location):""}</p>${links}</header>
 ${sec(t.h_about,data.about?`<p>${esc(data.about)}</p>`:"",b)}
-${sec(t.h_skills,list(data.skills),c)}
-${sec(t.h_exp,list(data.experience),b)}
-${sec(t.h_edu,list(data.education),c)}
+${sec(t.h_skills,tags(data.skills),c)}
+${sec(t.h_exp,timeline(data.experience),b)}
+${sec(t.h_edu,timeline(data.education),c)}
 ${links?`<section style="background:${a};text-align:center"><div><h2>${t.contact}</h2>${links}</div></section>`:""}
-<footer>© ${esc(data.name||t.yours)} · <a href="https://easylandx.github.io">EasyLandX</a></footer></body></html>`;
+<footer>© ${esc(name)}<br>${t.made} <a href="https://easylandx.github.io/link/">LinkPro</a> · <a href="https://easylandx.github.io">EasyLandX</a></footer></body></html>`;
+}
+const loadImage=src=>new Promise((done,fail)=>{const i=new Image();i.onload=()=>done(i);i.onerror=fail;i.src=src});
+const square=(ctx,img,x,y,size)=>{const m=Math.min(img.naturalWidth,img.naturalHeight);ctx.drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,x,y,size,size)};
+/* a small square copy of the photo, stored inside the page itself */
+async function addPhoto(file){
+  if(!file)return;
+  const src=URL.createObjectURL(file);
+  try{
+    const img=await loadImage(src),cv=document.createElement("canvas");cv.width=cv.height=480;
+    const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,480,480);square(x,img,0,0,480);
+    data.photo=cv.toDataURL("image/jpeg",.85);buildForm();render();$("#status").textContent="";
+  }catch(e){$("#status").textContent=T[lang].badphoto}
+  finally{URL.revokeObjectURL(src)}
+}
+/* the 1200×630 picture that WhatsApp, LinkedIn and others show for the published link */
+async function shareCard(){
+  const [a,,,ink]=THEMES[data.theme],cv=document.createElement("canvas");cv.width=1200;cv.height=630;
+  const x=cv.getContext("2d");x.fillStyle=a;x.fillRect(0,0,1200,630);x.fillStyle=ink;x.fillRect(0,614,1200,16);
+  x.save();x.beginPath();x.arc(600,190,120,0,Math.PI*2);x.clip();
+  x.textAlign="center";
+  if(data.photo)square(x,await loadImage(data.photo),480,70,240);
+  else{x.fillRect(480,70,240,240);x.fillStyle="#fff";x.font="700 96px system-ui,sans-serif";x.textBaseline="middle";x.fillText(initials(),600,195)}
+  x.restore();x.textBaseline="alphabetic";x.textAlign="center";
+  const name=data.name.trim();let size=72;
+  do{x.font=`800 ${size}px system-ui,sans-serif`}while(x.measureText(name).width>1080&&(size-=4)>40);
+  x.fillStyle="#1d2b36";x.fillText(name,600,420,1080);
+  x.font="34px system-ui,sans-serif";
+  const rows=[""];
+  for(const word of summary().split(" ")){
+    const next=(rows[rows.length-1]+" "+word).trim();
+    if(x.measureText(next).width<=1000||!rows[rows.length-1])rows[rows.length-1]=next;
+    else if(rows.length<2)rows.push(word);
+    else{rows[1]=rows[1].replace(/…?$/,"…");break}
+  }
+  rows.forEach((r,i)=>x.fillText(r,600,484+i*48,1080));
+  const blob=await new Promise(done=>cv.toBlob(done,"image/jpeg",.9));
+  return new Uint8Array(await blob.arrayBuffer());
 }
 const render=()=>$("#preview").srcdoc=page();
 
@@ -254,6 +304,7 @@ async function load(f){
   try{
     const found=parse(await readLines(f));
     if(!found.name)throw new Error("no text");
+    if(data.name&&data.name!==found.name)data.photo="";
     FIELDS.forEach(k=>data[k]=found[k]||"");data.address="";
     buildForm();render();
     $("#status").textContent=T[lang].done;
@@ -266,7 +317,9 @@ const drop=$("#drop");
 drop.addEventListener("dragover",()=>drop.classList.add("over"));
 drop.addEventListener("dragleave",e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove("over")});
 drop.addEventListener("drop",e=>{drop.classList.remove("over");load(e.dataTransfer.files[0])});
-$("#form").oninput=e=>{data[e.target.name]=e.target.value;placeholder();render()};
+$("#form").onchange=e=>{if(e.target.id==="photo")addPhoto(e.target.files[0])};
+$("#form").onclick=e=>{if(e.target.id==="nophoto"){data.photo="";buildForm();render()}};
+$("#form").oninput=e=>{if(!e.target.name)return;data[e.target.name]=e.target.value;placeholder();render()};
 $("#form").onsubmit=e=>e.preventDefault();
 $("#lang").onclick=()=>{lang=lang==="en"?"es":"en";$("#status").textContent="";buildForm();render()};
 $("#dl").onclick=()=>{
@@ -320,11 +373,14 @@ async function publish(canSignIn){
   if(!store("sessionStorage","lp_token"))return authorize();
   $("#pub").disabled=true;msg(T[lang].busy);
   try{
-    const html=new TextEncoder().encode(page());
-    const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1",html)),n=>n.toString(16).padStart(2,"0")).join("");
+    const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
     const site=await getSite();
-    let dep=await api("/sites/"+site.id+"/deploys","POST",JSON.stringify({files:{"/index.html":sha}}));
-    if((dep.required||[]).includes(sha))await api("/deploys/"+dep.id+"/files/index.html","PUT",html,"application/octet-stream");
+    const image=await shareCard(),imageSha=await hash(image);
+    const html=new TextEncoder().encode(page((site.ssl_url||site.url).replace(/\/$/,""),"card.jpg?v="+imageSha.slice(0,8)));
+    const sha=await hash(html);
+    let dep=await api("/sites/"+site.id+"/deploys","POST",JSON.stringify({files:{"/index.html":sha,"/card.jpg":imageSha}}));
+    for(const [file,key,bytes] of [["index.html",sha,html],["card.jpg",imageSha,image]])
+      if((dep.required||[]).includes(key))await api("/deploys/"+dep.id+"/files/"+file,"PUT",bytes,"application/octet-stream");
     for(let i=0;i<30&&dep.state!=="ready";i++){
       await new Promise(done=>setTimeout(done,1000));
       dep=await api("/deploys/"+dep.id);
