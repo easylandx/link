@@ -99,7 +99,7 @@ footer a{color:#ffd21f}
 <button id="pub" type="button" data-t="publish"></button><button id="dl" type="button" data-t="download"></button>
 <p><small data-t="public"></small></p>
 <p id="pubmsg" role="status"></p>
-<iframe id="preview" title="Preview" sandbox="allow-popups"></iframe>
+<iframe id="preview" title="Preview" sandbox="allow-popups allow-downloads"></iframe>
 </section>
 </main>
 <dialog id="help" aria-labelledby="helpTitle"><div id="helpText"></div><form method="dialog"><button id="helpClose"></button></form></dialog>
@@ -108,8 +108,8 @@ footer a{color:#ffd21f}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 const T={
-en:{photo:"Photo (optional)",photodrop:"🖼️ Drag your photo here, or choose a file",nophoto:"Remove",badphoto:"Couldn't read that image. Try a JPG or PNG.",made:"Made with",share:"Turn your LinkedIn profile into a website with LinkPro:",sharelabel:"Share on WhatsApp",address:"Your page address (optional)",addrhint:"Leave it empty to use your name. Changing it later stops the old link working.",taken:"That address is already taken. Try another one.",publish:"🚀 Publish",public:"Publishes to your own free Netlify account. The page will be public, including any email or phone on it.",busy:"Publishing…",live:"Your page is published:",private:"New Netlify accounts keep sites private. If only you can see it, do this once:",makepublic:"Make it public",manage:"Manage it in Netlify",perr:"Publishing failed. Please try again.",hosted:"Publishing only works at",denied:"Netlify access was not granted.",noname:"Add your name first.",tag:"Turn your LinkedIn profile into a one-page website",drop:"Drag your LinkedIn PDF here, or tap to upload",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",notpdf:"Please use a PDF file.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",yours:"Your Name"},
-es:{photo:"Foto (opcional)",photodrop:"🖼️ Arrastra aquí tu foto o elige un archivo",nophoto:"Quitar",badphoto:"No se pudo leer la imagen. Prueba con un JPG o PNG.",made:"Creada con",share:"Convierte tu perfil de LinkedIn en una web con LinkPro:",sharelabel:"Compartir por WhatsApp",address:"Dirección de tu página (opcional)",addrhint:"Déjala vacía para usar tu nombre. Si la cambias después, el enlace anterior deja de funcionar.",taken:"Esa dirección ya está ocupada. Prueba con otra.",publish:"🚀 Publicar",public:"Se publica en tu propia cuenta gratuita de Netlify. La página será pública, incluidos el correo y el teléfono que pongas.",busy:"Publicando…",live:"Tu página está publicada:",private:"Las cuentas nuevas de Netlify dejan las webs en privado. Si solo la ves tú, haz esto una vez:",makepublic:"Hazla pública",manage:"Gestiónala en Netlify",perr:"No se pudo publicar. Inténtalo de nuevo.",hosted:"Solo se puede publicar desde",denied:"No se concedió acceso a Netlify.",noname:"Primero añade tu nombre.",tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"Arrastra aquí tu PDF de LinkedIn o toca para subirlo",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",notpdf:"Usa un archivo PDF.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",yours:"Tu nombre"}};
+en:{photo:"Photo (optional)",photodrop:"🖼️ Drag your photo here, or choose a file",nophoto:"Remove",badphoto:"Couldn't read that image. Try a JPG or PNG.",made:"Made with",share:"Turn your LinkedIn profile into a website with LinkPro:",sharelabel:"Share on WhatsApp",address:"Your page address (optional)",addrhint:"Leave it empty to use your name. Changing it later stops the old link working.",taken:"That address is already taken. Try another one.",publish:"🚀 Publish",public:"Publishes to your own free Netlify account. The page will be public, including any email or phone on it.",busy:"Publishing…",live:"Your page is published:",private:"New Netlify accounts keep sites private. If only you can see it, do this once:",makepublic:"Make it public",manage:"Manage it in Netlify",perr:"Publishing failed. Please try again.",hosted:"Publishing only works at",denied:"Netlify access was not granted.",noname:"Add your name first.",tag:"Turn your LinkedIn profile into a one-page website",drop:"Drag your LinkedIn PDF here, or tap to upload",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",notpdf:"Please use a PDF file.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line; start a line with - to add a description)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",h_cert:"Certifications",h_lang:"Languages",save:"Save contact",languages:"Languages (one per line)",certifications:"Certifications (one per line)",yours:"Your Name"},
+es:{photo:"Foto (opcional)",photodrop:"🖼️ Arrastra aquí tu foto o elige un archivo",nophoto:"Quitar",badphoto:"No se pudo leer la imagen. Prueba con un JPG o PNG.",made:"Creada con",share:"Convierte tu perfil de LinkedIn en una web con LinkPro:",sharelabel:"Compartir por WhatsApp",address:"Dirección de tu página (opcional)",addrhint:"Déjala vacía para usar tu nombre. Si la cambias después, el enlace anterior deja de funcionar.",taken:"Esa dirección ya está ocupada. Prueba con otra.",publish:"🚀 Publicar",public:"Se publica en tu propia cuenta gratuita de Netlify. La página será pública, incluidos el correo y el teléfono que pongas.",busy:"Publicando…",live:"Tu página está publicada:",private:"Las cuentas nuevas de Netlify dejan las webs en privado. Si solo la ves tú, haz esto una vez:",makepublic:"Hazla pública",manage:"Gestiónala en Netlify",perr:"No se pudo publicar. Inténtalo de nuevo.",hosted:"Solo se puede publicar desde",denied:"No se concedió acceso a Netlify.",noname:"Primero añade tu nombre.",tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"Arrastra aquí tu PDF de LinkedIn o toca para subirlo",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",notpdf:"Usa un archivo PDF.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea; empieza una línea con - para añadir una descripción)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",h_cert:"Certificaciones",h_lang:"Idiomas",save:"Guardar contacto",languages:"Idiomas (uno por línea)",certifications:"Certificaciones (una por línea)",yours:"Tu nombre"}};
 const HELP={
 en:{label:"Help",close:"Got it",html:`<h2 id="helpTitle">What is LinkPro?</h2>
 <p>LinkPro turns your LinkedIn profile into your own one-page website, with no coding or design work.</p>
@@ -132,8 +132,8 @@ es:{label:"Ayuda",close:"Entendido",html:`<h2 id="helpTitle">¿Qué es LinkPro?<
 <details><summary>Privacidad y ordenadores compartidos</summary><p>El PDF se lee en tu navegador y nunca se sube. Lo que publicas es público cuando haces pública la web, incluidos el correo y el teléfono.</p><p>En el ordenador de otra persona, usa una ventana privada para que tu página no acabe en su cuenta de Netlify.</p></details>
 <p>Cuando esté publicada, añade el enlace a tu perfil de LinkedIn, firma de correo o CV.</p>`}};
 const THEMES={"LinkedIn blue":["#dce6f1","#f4f2ee","#ffffff","#0a66c2"],"Coral & mint":["#ffd9cc","#e8f7f4","#fff6e9","#c2410c"],"Sky & lilac":["#d6ecff","#f1ecff","#ffffff","#4338ca"],"Lime & peach":["#e6f6c9","#ffe8d6","#f7fdf0","#3f6212"],"Rose & aqua":["#ffdbe8","#dcf7fa","#fff5f8","#be185d"]};
-const FIELDS=["name","headline","location","about","skills","experience","education","email","phone","linkedin"];
-const LONG=["about","skills","experience","education"];
+const FIELDS=["name","headline","location","about","skills","experience","education","certifications","languages","email","phone","linkedin"];
+const LONG=["about","skills","experience","education","certifications","languages"];
 let lang="en";
 const data={theme:Object.keys(THEMES)[0]};
 const $=s=>document.querySelector(s);
@@ -167,21 +167,50 @@ function buildForm(){
 
 const initials=()=>(data.name||"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase()||"★";
 const summary=()=>{const t=(data.headline||data.about||"").replace(/\s+/g," ").trim();return t.length>160?t.slice(0,157).trim()+"…":t};
+const WAPATH="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+const hasContact=()=>!!((data.name||"").trim()&&((data.phone||"").replace(/\D/g,"")||(data.email||"").trim()));
+const vtxt=s=>String(s||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+const fold=l=>{let o="";while(l.length>74){o+=l.slice(0,74)+"\r\n ";l=l.slice(74)}return o+l};
+/* a .vcf card: opens "Add contact" on phones. The photo only goes in the published file, so downloaded pages stay light */
+function vcard(withPhoto){
+  const name=(data.name||"").trim(),parts=name.split(/\s+/),last=parts.length>1?parts.pop():"",first=parts.join(" ");
+  const phone=(data.phone||"").replace(/\D/g,""),email=(data.email||"").trim(),loc=(data.location||"").trim();
+  let url=(data.linkedin||"").trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
+  const rows=["BEGIN:VCARD","VERSION:3.0","FN:"+vtxt(name),"N:"+vtxt(last)+";"+vtxt(first)+";;;"];
+  if((data.headline||"").trim())rows.push("TITLE:"+vtxt(data.headline.trim()));
+  if(phone)rows.push("TEL;TYPE=CELL:+"+phone);
+  if(email)rows.push("EMAIL:"+email);
+  if(url)rows.push("URL:"+url);
+  if(loc)rows.push("ADR;TYPE=HOME:;;;"+vtxt(loc)+";;;");
+  if(withPhoto&&data.photo)rows.push("PHOTO;ENCODING=b;TYPE=JPEG:"+data.photo.split(",")[1]);
+  rows.push("END:VCARD");
+  return rows.map(fold).join("\r\n")+"\r\n";
+}
 /* siteUrl and card are only known when publishing: they give shared links a preview image */
 function page(siteUrl,card){
   const t=T[lang],[a,b,c,ink]=THEMES[data.theme],name=data.name||t.yours,desc=summary();
-  const sec=(title,body,bg)=>body?`<section style="background:${bg}"><div><h2>${title}</h2>${body}</div></section>`:"";
-  const tags=v=>lines(v).length?`<ul class="tags">${lines(v).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+    const tags=v=>lines(v).length?`<ul class="tags">${lines(v).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   /* "Role · Company · Dates" becomes a bold first part with the rest underneath */
-  const timeline=v=>lines(v).length?`<ol class="line">${lines(v).map(x=>{const [head,...rest]=x.split(" · ");return `<li><b>${esc(head)}</b>${rest.length?`<span>${esc(rest.join(" · "))}</span>`:""}</li>`}).join("")}</ol>`:"";
+  /* a line starting with "-" is a description of the entry above it */
+  const timeline=v=>{const items=[];for(const x of lines(v)){const d=x.match(/^[-–•]\s*(.+)$/);if(d&&items.length)items[items.length-1].d.push(d[1]);else items.push({x,d:[]})}
+    return items.length?`<ol class="line">${items.map(({x,d})=>{const [head,...rest]=x.split(" · ");return `<li><b>${esc(head)}</b>${rest.length?`<span>${esc(rest.join(" · "))}</span>`:""}${d.map(p=>`<p>${esc(p)}</p>`).join("")}</li>`}).join("")}</ol>`:""};
+  const checks=v=>lines(v).length?`<ul class="plain">${lines(v).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  /* sections alternate colours, skipping the empty ones */
+  const blocks=[[t.h_about,data.about?`<p>${esc(data.about)}</p>`:""],[t.h_skills,tags(data.skills)],[t.h_exp,timeline(data.experience)],[t.h_edu,timeline(data.education)],[t.h_cert,checks(data.certifications)],[t.h_lang,tags(data.languages)]]
+    .filter(x=>x[1]).map(([h,body],i)=>`<section style="background:${i%2?c:b}"><div><h2>${h}</h2>${body}</div></section>`).join("\\n");
   const phone=(data.phone||"").replace(/\D/g,"");
   let url=(data.linkedin||"").trim();
   if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
-  const btn=(href,label)=>`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
-  const links=(data.email?btn("mailto:"+data.email.trim(),"✉ Email"):"")+(phone?btn("https://wa.me/"+phone,"WhatsApp"):"")+(url?btn(url,"LinkedIn"):"");
+  /* WhatsApp is the main button (or email without a phone); the rest are outlined */
+  const vc=siteUrl?"contact.vcf":"data:text/vcard;charset=utf-8,"+encodeURIComponent(vcard(false));
+  const items=[phone&&["https://wa.me/"+phone,"WhatsApp"],data.email&&data.email.trim()&&["mailto:"+data.email.trim(),"✉ Email"],url&&[url,"LinkedIn"],hasContact()&&[vc,"⬇ "+t.save,1]].filter(Boolean);
+  const btn=([href,label,save],i)=>`<a class="btn${i||save?" alt":""}" href="${esc(href)}" ${save?`download="${esc(trim(name)||"contact")}.vcf"`:`target="_blank" rel="noopener"`}>${label}</a>`;
+  const links=items.map(btn).join("");
+  const main=items[0],isWa=!!phone;
+  const bar=main?`<a class="bar" href="${esc(main[0])}" target="_blank" rel="noopener" style="background:${isWa?"#0f7a40":ink}">${isWa?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${WAPATH}"/></svg>`:""}${main[1]}</a>`:"";
   const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${ink}"/><text x="32" y="42" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#fff">${esc(initials())}</text></svg>`);
   const meta=(k,v,attr="property")=>v?`<meta ${attr}="${k}" content="${esc(v)}">`:"";
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title>${meta("description",desc,"name")}${meta("og:type","profile")}${meta("og:title",name)}${meta("og:description",desc)}${siteUrl?meta("og:url",siteUrl+"/"):""}${siteUrl&&card?meta("og:image",siteUrl+"/"+card)+meta("og:image:width","1200")+meta("og:image:height","630")+meta("twitter:card","summary_large_image","name"):""}<link rel="icon" href="${icon}"><style>
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${esc(name)}</title>${meta("description",desc,"name")}${meta("og:type","profile")}${meta("og:title",name)}${meta("og:description",desc)}${siteUrl?meta("og:url",siteUrl+"/"):""}${siteUrl&&card?meta("og:image",siteUrl+"/"+card)+meta("og:image:width","1200")+meta("og:image:height","630")+meta("twitter:card","summary_large_image","name"):""}<link rel="icon" href="${icon}"><style>
 *{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2b36;background:${c};overflow-wrap:anywhere}
 header,section,footer{padding:40px 20px}header{text-align:center;background:${a}}section>div{max-width:680px;margin:auto}
 .photo{width:148px;height:148px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 20px #0002;margin-bottom:14px}
@@ -190,15 +219,14 @@ h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px}h2{color:${ink};margin-top:0
 .line{list-style:none;margin:0 0 0 7px;padding:0;border-left:3px solid ${ink}}.line li{position:relative;padding:0 0 22px 24px}.line li:last-child{padding-bottom:0}
 .line li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid ${ink}}
 .line b{display:block;line-height:1.4}.line span{display:block;opacity:.75;font-size:.95rem}
-.btn{display:inline-block;margin:6px;padding:11px 22px;border-radius:999px;background:${ink};color:#fff;text-decoration:none;font-weight:700}
-footer{text-align:center;background:${a};font-size:.9rem}footer a{color:${ink};font-weight:700}</style></head><body>
+.btn{display:inline-block;margin:6px;padding:11px 22px;border-radius:999px;background:${ink};color:#fff;text-decoration:none;font-weight:700}.btn.alt{background:#fff;color:${ink};box-shadow:inset 0 0 0 2px ${ink}}
+.line p{margin:6px 0 0;font-size:.95rem}.plain{list-style:none;margin:0;padding:0}.plain li{position:relative;padding:4px 0 4px 28px}.plain li::before{content:"✓";position:absolute;left:0;color:${ink};font-weight:700}
+.bar{display:none}@media(max-width:700px){.bar{display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 -4px 16px #0003}.bar svg{width:24px;height:24px;fill:#fff}body.hasbar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+footer{text-align:center;background:${a};font-size:.9rem}footer a{color:${ink};font-weight:700}</style></head><body${main?' class="hasbar"':""}>
 <header>${data.photo?`<img class="photo" src="${esc(data.photo)}" alt="${esc(name)}">`:""}<h1>${esc(name)}</h1><p>${esc(data.headline)}</p><p>${data.location?"📍 "+esc(data.location):""}</p>${links}</header>
-${sec(t.h_about,data.about?`<p>${esc(data.about)}</p>`:"",b)}
-${sec(t.h_skills,tags(data.skills),c)}
-${sec(t.h_exp,timeline(data.experience),b)}
-${sec(t.h_edu,timeline(data.education),c)}
+${blocks}
 ${links?`<section style="background:${a};text-align:center"><div><h2>${t.contact}</h2>${links}</div></section>`:""}
-<footer>© ${esc(name)}<br>${t.made} <a href="https://easylandx.github.io/link/">LinkPro</a> · <a href="https://easylandx.github.io">EasyLandX</a></footer></body></html>`;
+<footer>© ${esc(name)}<br>${t.made} <a href="https://easylandx.github.io/link/">LinkPro</a> · <a href="https://easylandx.github.io">EasyLandX</a></footer>${bar}</body></html>`;
 }
 const loadImage=src=>new Promise((done,fail)=>{const i=new Image();i.onload=()=>done(i);i.onerror=fail;i.src=src});
 const square=(ctx,img,x,y,size)=>{const m=Math.min(img.naturalWidth,img.naturalHeight);ctx.drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,x,y,size,size)};
@@ -240,7 +268,7 @@ async function shareCard(){
 const render=()=>$("#preview").srcdoc=page();
 
 /* LinkedIn PDFs: narrow left sidebar, wide main column */
-const HEAD={contact:/^(contact|contactar)$/i,skills:/^(top skills|aptitudes principales)$/i,about:/^(summary|extracto)$/i,experience:/^(experience|experiencia)$/i,education:/^(education|educación)$/i,other:/^(languages|idiomas|certifications|certificaciones|honors.*|publications|publicaciones|premios.*)$/i};
+const HEAD={contact:/^(contact|contactar)$/i,skills:/^(top skills|aptitudes principales)$/i,about:/^(summary|extracto)$/i,experience:/^(experience|experiencia)$/i,education:/^(education|educación)$/i,languages:/^(languages|idiomas)$/i,certifications:/^(certifications|certificaciones|licenses (&|and) certifications|licencias y certificaciones)$/i,other:/^(honors.*|publications|publicaciones|premios.*)$/i};
 const kind=s=>Object.keys(HEAD).find(k=>HEAD[k].test(s));
 
 async function readLines(file){
@@ -280,20 +308,33 @@ function parse({side,main}){
   const contact=(s.contact||[]).map(r=>r.text).join("");
   out.email=((s.contact||[]).map(r=>r.text).join(" ").match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i)||[""])[0];
   out.linkedin=(contact.match(/(www\.)?linkedin\.com\/in\/[\w%-]+/i)||[""])[0];
-  const ex=m.experience||[],jobs=[];let company="";
+  const ex=m.experience||[],jobs=[];let company="",cur=null;
   const isDate=x=>/\b(19|20)\d\d\b.*[-–]/.test(x);
+  const place=x=>/^[^.!?]{2,70}$/.test(x)&&(/,/.test(x)||/remote|hybrid|on-?site|remoto|híbrido|presencial/i.test(x));
   ex.forEach((r,i)=>{
-    if(r.size>=11.8)company=r.text;
-    else if(!isDate(r.text)&&ex[i+1]&&isDate(ex[i+1].text))
-      jobs.push([r.text,company,ex[i+1].text.replace(/\s*\(.*\)$/,"")].filter(Boolean).join(" · "));
+    if(r.size>=11.8){company=r.text;cur=null}
+    else if(!isDate(r.text)&&ex[i+1]&&isDate(ex[i+1].text)){
+      cur={head:[r.text,company,ex[i+1].text.replace(/\s*\(.*\)$/,"")].filter(Boolean).join(" · "),d:[],at:i+1};jobs.push(cur);
+    }else if(cur&&i>cur.at){
+      /* after the dates: an optional location line, then the job description */
+      if(i===cur.at+1&&place(r.text))return;
+      const bullet=/^[•▪●◦·\-–]\s*/;
+      if(bullet.test(r.text)||!cur.d.length)cur.d.push(r.text.replace(bullet,""));
+      else cur.d[cur.d.length-1]+=" "+r.text;
+    }
   });
-  out.experience=jobs.join("\n");
+  out.experience=jobs.map(j=>j.head+j.d.map(p=>"\n- "+p).join("")).join("\n");
   const ed=[];
   for(const r of m.education||[]){
     if(r.size>=11.8||!ed.length)ed.push([r.text,""]);
     else ed[ed.length-1][1]+=" "+r.text;
   }
   out.education=ed.map(e=>e[1]?e[0]+" · "+e[1].trim():e[0]).join("\n");
+  /* languages and certifications: rejoin names that wrapped in the narrow sidebar */
+  const joinRows=(rows,more)=>{const o=[];for(const r of rows){if(o.length&&more(o[o.length-1],r))o[o.length-1]+=" "+r;else o.push(r)}return o};
+  const rowsOf=k=>[...(s[k]||[]),...(m[k]||[])].map(r=>r.text).filter(x=>!/^(issued|emitido|expedido|credential id|id de la credencial)/i.test(x));
+  out.languages=joinRows(rowsOf("languages"),(p)=>/\(/.test(p)&&!/\)/.test(p)).join("\n");
+  out.certifications=joinRows(rowsOf("certifications"),(p,t)=>/^[a-zà-ÿ]/.test(t)||/(\s(&|y|and|of|de|del|for|the|la|el|en)|[-,])$/i.test(p)).join("\n");
   return out;
 }
 
@@ -382,8 +423,10 @@ async function publish(canSignIn){
     const image=await shareCard(),imageSha=await hash(image);
     const html=new TextEncoder().encode(page((site.ssl_url||site.url).replace(/\/$/,""),"card.jpg?v="+imageSha.slice(0,8)));
     const sha=await hash(html);
-    let dep=await api("/sites/"+site.id+"/deploys","POST",JSON.stringify({files:{"/index.html":sha,"/card.jpg":imageSha}}));
-    for(const [file,key,bytes] of [["index.html",sha,html],["card.jpg",imageSha,image]])
+    const files={"/index.html":sha,"/card.jpg":imageSha},up=[["index.html",sha,html],["card.jpg",imageSha,image]];
+    if(hasContact()){const vcf=new TextEncoder().encode(vcard(true)),vsha=await hash(vcf);files["/contact.vcf"]=vsha;up.push(["contact.vcf",vsha,vcf])}
+    let dep=await api("/sites/"+site.id+"/deploys","POST",JSON.stringify({files}));
+    for(const [file,key,bytes] of up)
       if((dep.required||[]).includes(key))await api("/deploys/"+dep.id+"/files/"+file,"PUT",bytes,"application/octet-stream");
     for(let i=0;i<30&&dep.state!=="ready";i++){
       await new Promise(done=>setTimeout(done,1000));
