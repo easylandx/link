@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LinkPro by EasyLandX</title>
+<meta name="description" content="Turn your LinkedIn profile into your own one-page website. No coding or design.">
+<link rel="canonical" href="https://easylandx.github.io/link/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyLandX">
+<meta property="og:url" content="https://easylandx.github.io/link/">
+<meta property="og:title" content="LinkPro · Your LinkedIn profile, now a website">
+<meta property="og:description" content="Turn your LinkedIn profile into your own one-page website. No coding or design.">
+<meta property="og:image" content="https://easylandx.github.io/link/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LinkPro: your LinkedIn profile, now a website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a66c2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LinkPro">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2226;background:#f4f2ee}
@@ -207,7 +225,7 @@ $("#dl").onclick=()=>{
 };
 /* Publish to the user's own Netlify account (OAuth implicit flow: no client secret) */
 const CLIENT_ID="7_i_scjVo15evb47qTpr1jQHcEOtWtZPj3kToAFfL24";
-const REDIRECT="https://easylandx.github.io/linkpro/";
+const REDIRECT="https://easylandx.github.io/link"; /* must match the Netlify OAuth redirect URI exactly */
 const API="https://api.netlify.com/api/v1";
 const store=(area,k,v)=>{try{const s=window[area];if(v===undefined)return s.getItem(k);v===null?s.removeItem(k):s.setItem(k,v)}catch(e){return null}};
 const msg=text=>$("#pubmsg").textContent=text;
@@ -237,7 +255,7 @@ async function getSite(){
 }
 async function publish(canSignIn){
   if(!(data.name||"").trim())return msg(T[lang].noname);
-  if(location.href.split(/[?#]/)[0].replace(/index\.html$/,"")!==REDIRECT)return msg(T[lang].hosted+" "+REDIRECT);
+  if(location.href.split(/[?#]/)[0].replace(/(index\.html)?$/,"").replace(/\/$/,"")!==REDIRECT)return msg(T[lang].hosted+" "+REDIRECT);
   if(!store("sessionStorage","lp_token"))return authorize();
   $("#pub").disabled=true;msg(T[lang].busy);
   try{
@@ -280,6 +298,8 @@ if(returned){
     publish(false);
   }else msg(T[lang].denied);
 }
+
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(console.error));
 </script>
 </body>
 </html>
