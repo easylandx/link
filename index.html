@@ -47,13 +47,28 @@ iframe{width:100%;height:75vh;border:1px solid #b6c5d6;border-radius:12px;backgr
 #help h2{margin-top:0;color:#0a66c2}
 #help .one{background:#fff6c7;border-radius:12px;padding:4px 14px}
 footer{background:#dce6f1;text-align:center;padding:16px}
+/* logo colours: blue #0a66c2, yellow #ffd21f */
+header{border-bottom:6px solid #ffd21f}
+#home{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;line-height:1.2;border-radius:12px}
+#home svg{width:48px;height:48px;flex:none;border-radius:11px;box-shadow:0 0 0 2px #ffd21f}
+#home b{color:#ffd21f}
+#lang,#pub{background:#ffd21f;color:#1d2226}
+#lang{color:#0a66c2}
+section{border-top:5px solid #0a66c2}
+section+section{border-top-color:#ffd21f}
+#drop{background:#fff8d6}#drop.over{background:#ffec99}
+input:focus,textarea:focus,select:focus{outline:3px solid #ffd21f;border-color:#0a66c2}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
+a{color:#0a66c2}
+footer{background:#0a66c2;color:#fff;border-top:6px solid #ffd21f}
+footer a{color:#ffd21f}
 </style>
 </head>
 <body>
 <header>
 <button id="info" type="button" aria-haspopup="dialog">i</button>
 <button id="lang" type="button">ES</button>
-<h1>LinkPro</h1>
+<h1><a id="home" href="https://easylandx.github.io/link/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0a66c2"/><g transform="translate(256 256) scale(1.08) rotate(-45)" fill="none"><clipPath id="lw"><rect x="-70" y="-6" width="140" height="146"/></clipPath><clipPath id="lx"><rect x="-70" y="0" width="140" height="140"/></clipPath><rect x="-170" y="-66" width="196" height="132" rx="66" stroke="#ffd21f" stroke-width="40"/><rect x="-26" y="-66" width="196" height="132" rx="66" stroke="#0a66c2" stroke-width="60"/><rect x="-26" y="-66" width="196" height="132" rx="66" stroke="#ffffff" stroke-width="40"/><g clip-path="url(#lx)"><rect x="-170" y="-66" width="196" height="132" rx="66" stroke="#0a66c2" stroke-width="60"/></g><g clip-path="url(#lw)"><rect x="-170" y="-66" width="196" height="132" rx="66" stroke="#ffd21f" stroke-width="40"/></g></g></svg><span>Link<b>Pro</b></span></a></h1>
 <p data-t="tag"></p>
 </header>
 <main>
@@ -281,12 +296,15 @@ async function publish(canSignIn){
 }
 $("#info").onclick=()=>{$("#help").showModal();$("#help").scrollTop=0};
 $("#pub").onclick=()=>publish(true);
+$("#home").onclick=()=>{store("sessionStorage","lp_draft",JSON.stringify({data,lang}));store("sessionStorage","lp_keep","1")};
 
 /* coming back from Netlify */
 const back=new URLSearchParams(location.hash.slice(1));
 const returned=back.has("access_token")||back.has("error");
-if(returned){
-  history.replaceState(null,"",location.pathname);
+const kept=store("sessionStorage","lp_keep");
+store("sessionStorage","lp_keep",null);
+if(returned)history.replaceState(null,"",location.pathname);
+if(returned||kept){
   try{const d=JSON.parse(store("sessionStorage","lp_draft"));Object.assign(data,d.data);lang=d.lang}catch(e){}
 }
 buildForm();render();
