@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProfilePage by EasyLandX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2b36;background:#e8f7f4}
+header{background:#ffd9cc;padding:28px 16px;text-align:center;position:relative}
+h1{margin:0;font-size:2rem}
+#lang{position:absolute;right:12px;top:12px}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;max-width:1200px;margin:auto;padding:20px 16px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+section{background:#fff;border-radius:16px;padding:18px}
+label{display:block;font-weight:600;font-size:.85rem;margin-top:12px}
+input,textarea,select{width:100%;font:inherit;padding:9px;border:1px solid #b9d4d0;border-radius:8px;background:#fff;color:inherit}
+textarea{min-height:90px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;background:#0f766e;color:#fff;cursor:pointer}
+#drop{display:block;border:2px dashed #0f766e;border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:#f3fbfa}
+#drop input{display:none}
+#status{min-height:1.5em;font-size:.9rem;margin:8px 0}
+iframe{width:100%;height:75vh;border:1px solid #b9d4d0;border-radius:12px;background:#fff}
+#dl{margin-bottom:12px}
+footer{background:#e4dcff;text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<header>
+<button id="lang" type="button">ES</button>
+<h1>ProfilePage</h1>
+<p data-t="tag"></p>
+</header>
+<main>
+<section>
+<label id="drop"><span data-t="drop"></span><input id="file" type="file" accept="application/pdf"></label>
+<div id="status" role="status"></div>
+<small data-t="how"></small>
+<form id="form"></form>
+</section>
+<section>
+<button id="dl" type="button" data-t="download"></button>
+<iframe id="preview" title="Preview" sandbox="allow-popups"></iframe>
+</section>
+</main>
+<footer>© 2026 <a href="https://easylandx.github.io">EasyLandX</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const T={
+en:{tag:"Turn your LinkedIn profile into a one-page website",drop:"📄 Tap to upload your LinkedIn PDF",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",yours:"Your Name"},
+es:{tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"📄 Toca para subir tu PDF de LinkedIn",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",yours:"Tu nombre"}};
+const THEMES={"Coral & mint":["#ffd9cc","#e8f7f4","#fff6e9","#c2410c"],"Sky & lilac":["#d6ecff","#f1ecff","#ffffff","#4338ca"],"Lime & peach":["#e6f6c9","#ffe8d6","#f7fdf0","#3f6212"],"Rose & aqua":["#ffdbe8","#dcf7fa","#fff5f8","#be185d"]};
+const FIELDS=["name","headline","location","about","skills","experience","education","email","phone","linkedin"];
+const LONG=["about","skills","experience","education"];
+let lang="en";
+const data={theme:Object.keys(THEMES)[0]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lines=s=>(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+
+function buildForm(){
+  const t=T[lang];
+  $("#form").innerHTML=FIELDS.map(f=>`<label for="${f}">${t[f]}</label>`+(LONG.includes(f)?`<textarea id="${f}" name="${f}">${esc(data[f])}</textarea>`:`<input id="${f}" name="${f}" value="${esc(data[f])}">`)).join("")
+  +`<label for="theme">${t.theme}</label><select id="theme" name="theme">${Object.keys(THEMES).map(k=>`<option${k===data.theme?" selected":""}>${esc(k)}</option>`).join("")}</select>`;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("#lang").textContent=lang==="en"?"ES":"EN";
+  document.documentElement.lang=lang;
+}
+
+function page(){
+  const t=T[lang],[a,b,c,ink]=THEMES[data.theme];
+  const sec=(title,body,bg)=>body?`<section style="background:${bg}"><div><h2>${title}</h2>${body}</div></section>`:"";
+  const list=v=>lines(v).length?`<ul>${lines(v).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  const phone=(data.phone||"").replace(/\D/g,"");
+  let url=(data.linkedin||"").trim();
+  if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
+  const btn=(href,label)=>`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
+  const links=(data.email?btn("mailto:"+data.email.trim(),"✉ Email"):"")+(phone?btn("https://wa.me/"+phone,"WhatsApp"):"")+(url?btn(url,"LinkedIn"):"");
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(data.name||t.yours)}</title><style>
+body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2b36;background:${c};overflow-wrap:anywhere}
+header,section,footer{padding:40px 20px}header{text-align:center;background:${a}}section>div{max-width:680px;margin:auto}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px}h2{color:${ink};margin-top:0}
+.btn{display:inline-block;margin:6px;padding:11px 22px;border-radius:999px;background:${ink};color:#fff;text-decoration:none;font-weight:700}
+footer{text-align:center;background:${a};font-size:.9rem}</style></head><body>
+<header><h1>${esc(data.name||t.yours)}</h1><p>${esc(data.headline)}</p><p>${data.location?"📍 "+esc(data.location):""}</p>${links}</header>
+${sec(t.h_about,data.about?`<p>${esc(data.about)}</p>`:"",b)}
+${sec(t.h_skills,list(data.skills),c)}
+${sec(t.h_exp,list(data.experience),b)}
+${sec(t.h_edu,list(data.education),c)}
+${links?`<section style="background:${a};text-align:center"><div><h2>${t.contact}</h2>${links}</div></section>`:""}
+<footer>© 2026 ${esc(data.name||t.yours)} · <a href="https://easylandx.github.io">EasyLandX</a></footer></body></html>`;
+}
+const render=()=>$("#preview").srcdoc=page();
+
+/* LinkedIn PDFs: narrow left sidebar, wide main column */
+const HEAD={contact:/^(contact|contactar)$/i,skills:/^(top skills|aptitudes principales)$/i,about:/^(summary|extracto)$/i,experience:/^(experience|experiencia)$/i,education:/^(education|educación)$/i,other:/^(languages|idiomas|certifications|certificaciones|honors.*|publications|publicaciones|premios.*)$/i};
+const kind=s=>Object.keys(HEAD).find(k=>HEAD[k].test(s));
+
+async function readLines(file){
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const side=[],main=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const pg=await pdf.getPage(p),width=pg.getViewport({scale:1}).width;
+    const rows={};
+    for(const i of (await pg.getTextContent()).items){
+      if(!i.str.trim())continue;
+      const x=i.transform[4],y=Math.round(i.transform[5]),col=x<width*.32?0:1,key=col+":"+y;
+      (rows[key]=rows[key]||{col,y,parts:[],size:0}).parts.push([x,i.str]);
+      rows[key].size=Math.max(rows[key].size,Math.hypot(i.transform[0],i.transform[1]));
+    }
+    Object.values(rows).sort((a,b)=>b.y-a.y).forEach(r=>{
+      const text=r.parts.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join(" ").replace(/\s+/g," ").trim();
+      if(!/^(page|página) \d+ (of|de) \d+$/i.test(text))(r.col?main:side).push({text,size:r.size});
+    });
+  }
+  return {side,main};
+}
+
+function parse({side,main}){
+  const split=rows=>{const o={top:[]};let k="top";for(const r of rows){const h=kind(r.text);if(h){k=h;o[k]=o[k]||[]}else o[k].push(r)}return o};
+  const s=split(side),m=split(main),out={};
+  const big=Math.max(0,...m.top.map(r=>r.size));
+  const n=m.top.findIndex(r=>r.size===big);
+  if(n>=0){
+    out.name=m.top[n].text;
+    const rest=m.top.slice(n+1).map(r=>r.text);
+    if(rest.length>1)out.location=rest.pop();
+    out.headline=rest.join(" ");
+  }
+  out.about=(m.about||[]).map(r=>r.text).join(" ");
+  out.skills=(s.skills||[]).map(r=>r.text).join("\n");
+  const contact=(s.contact||[]).map(r=>r.text).join("");
+  out.email=((s.contact||[]).map(r=>r.text).join(" ").match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i)||[""])[0];
+  out.linkedin=(contact.match(/(www\.)?linkedin\.com\/in\/[\w%-]+/i)||[""])[0];
+  const ex=m.experience||[],jobs=[];let company="";
+  const isDate=x=>/\b(19|20)\d\d\b.*[-–]/.test(x);
+  ex.forEach((r,i)=>{
+    if(r.size>=11.8)company=r.text;
+    else if(!isDate(r.text)&&ex[i+1]&&isDate(ex[i+1].text))
+      jobs.push([r.text,company,ex[i+1].text.replace(/\s*\(.*\)$/,"")].filter(Boolean).join(" · "));
+  });
+  out.experience=jobs.join("\n");
+  const ed=[];
+  for(const r of m.education||[]){
+    if(r.size>=11.8||!ed.length)ed.push([r.text,""]);
+    else ed[ed.length-1][1]+=" "+r.text;
+  }
+  out.education=ed.map(e=>e[1]?e[0]+" · "+e[1].trim():e[0]).join("\n");
+  return out;
+}
+
+$("#file").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $("#status").textContent=T[lang].reading;
+  try{
+    const found=parse(await readLines(f));
+    if(!found.name)throw new Error("no text");
+    FIELDS.forEach(k=>data[k]=found[k]||"");
+    buildForm();render();
+    $("#status").textContent=T[lang].done;
+  }catch(err){console.error(err);$("#status").textContent=T[lang].fail}
+  e.target.value="";
+};
+$("#form").oninput=e=>{data[e.target.name]=e.target.value;render()};
+$("#form").onsubmit=e=>e.preventDefault();
+$("#lang").onclick=()=>{lang=lang==="en"?"es":"en";$("#status").textContent="";buildForm();render()};
+$("#dl").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([page()],{type:"text/html"}));
+  a.download="index.html";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+buildForm();render();
+</script>
+</body>
+</html>
