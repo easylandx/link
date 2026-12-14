@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ProfilePage by EasyLandX</title>
+<title>LinkPro by EasyLandX</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2b36;background:#e8f7f4}
-header{background:#ffd9cc;padding:28px 16px;text-align:center;position:relative}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2226;background:#f4f2ee}
+header{background:#0a66c2;color:#fff;padding:28px 16px;text-align:center;position:relative}
 h1{margin:0;font-size:2rem}
-#lang{position:absolute;right:12px;top:12px}
+#lang{position:absolute;right:12px;top:12px;background:#fff;color:#0a66c2}
 main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;max-width:1200px;margin:auto;padding:20px 16px}
 @media(max-width:800px){main{grid-template-columns:1fr}}
 section{background:#fff;border-radius:16px;padding:18px}
 label{display:block;font-weight:600;font-size:.85rem;margin-top:12px}
-input,textarea,select{width:100%;font:inherit;padding:9px;border:1px solid #b9d4d0;border-radius:8px;background:#fff;color:inherit}
+input,textarea,select{width:100%;font:inherit;padding:9px;border:1px solid #b6c5d6;border-radius:8px;background:#fff;color:inherit}
 textarea{min-height:90px}
-button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;background:#0f766e;color:#fff;cursor:pointer}
-#drop{display:block;border:2px dashed #0f766e;border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:#f3fbfa}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;background:#0a66c2;color:#fff;cursor:pointer}
+#drop{display:block;border:2px dashed #0a66c2;border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:#edf3f8}#drop.over{background:#dce6f1;border-style:solid}
 #drop input{display:none}
 #status{min-height:1.5em;font-size:.9rem;margin:8px 0}
-iframe{width:100%;height:75vh;border:1px solid #b9d4d0;border-radius:12px;background:#fff}
+iframe{width:100%;height:75vh;border:1px solid #b6c5d6;border-radius:12px;background:#fff}
 #dl{margin-bottom:12px}
-footer{background:#e4dcff;text-align:center;padding:16px}
+footer{background:#dce6f1;text-align:center;padding:16px}
 </style>
 </head>
 <body>
 <header>
 <button id="lang" type="button">ES</button>
-<h1>ProfilePage</h1>
+<h1>LinkPro</h1>
 <p data-t="tag"></p>
 </header>
 <main>
@@ -48,9 +48,9 @@ footer{background:#e4dcff;text-align:center;padding:16px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 const T={
-en:{tag:"Turn your LinkedIn profile into a one-page website",drop:"📄 Tap to upload your LinkedIn PDF",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",yours:"Your Name"},
-es:{tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"📄 Toca para subir tu PDF de LinkedIn",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",yours:"Tu nombre"}};
-const THEMES={"Coral & mint":["#ffd9cc","#e8f7f4","#fff6e9","#c2410c"],"Sky & lilac":["#d6ecff","#f1ecff","#ffffff","#4338ca"],"Lime & peach":["#e6f6c9","#ffe8d6","#f7fdf0","#3f6212"],"Rose & aqua":["#ffdbe8","#dcf7fa","#fff5f8","#be185d"]};
+en:{tag:"Turn your LinkedIn profile into a one-page website",drop:"📄 Drag your LinkedIn PDF here, or tap to upload",how:"On LinkedIn: your profile → More (or Resources) → Save to PDF. Your file stays in your browser. You can also just fill in the fields.",download:"⬇ Download my page",reading:"Reading…",done:"Done. Check the fields below.",notpdf:"Please use a PDF file.",fail:"Couldn't read that PDF. Fill in the fields by hand.",name:"Name",headline:"Headline",location:"Location",about:"About",skills:"Skills (one per line)",experience:"Experience (one per line)",education:"Education (one per line)",email:"Email",phone:"WhatsApp number (with country code)",linkedin:"LinkedIn link",theme:"Colour theme",contact:"Contact me",h_about:"About",h_skills:"Skills",h_exp:"Experience",h_edu:"Education",yours:"Your Name"},
+es:{tag:"Convierte tu perfil de LinkedIn en una web de una página",drop:"📄 Arrastra aquí tu PDF de LinkedIn o toca para subirlo",how:"En LinkedIn: tu perfil → Más (o Recursos) → Guardar en PDF. El archivo no sale de tu navegador. También puedes rellenar los campos a mano.",download:"⬇ Descargar mi página",reading:"Leyendo…",done:"Listo. Revisa los campos.",notpdf:"Usa un archivo PDF.",fail:"No se pudo leer el PDF. Rellena los campos a mano.",name:"Nombre",headline:"Titular",location:"Ubicación",about:"Sobre mí",skills:"Aptitudes (una por línea)",experience:"Experiencia (una por línea)",education:"Educación (una por línea)",email:"Correo",phone:"WhatsApp (con prefijo del país)",linkedin:"Enlace de LinkedIn",theme:"Colores",contact:"Contáctame",h_about:"Sobre mí",h_skills:"Aptitudes",h_exp:"Experiencia",h_edu:"Educación",yours:"Tu nombre"}};
+const THEMES={"LinkedIn blue":["#dce6f1","#f4f2ee","#ffffff","#0a66c2"],"Coral & mint":["#ffd9cc","#e8f7f4","#fff6e9","#c2410c"],"Sky & lilac":["#d6ecff","#f1ecff","#ffffff","#4338ca"],"Lime & peach":["#e6f6c9","#ffe8d6","#f7fdf0","#3f6212"],"Rose & aqua":["#ffdbe8","#dcf7fa","#fff5f8","#be185d"]};
 const FIELDS=["name","headline","location","about","skills","experience","education","email","phone","linkedin"];
 const LONG=["about","skills","experience","education"];
 let lang="en";
@@ -151,8 +151,9 @@ function parse({side,main}){
   return out;
 }
 
-$("#file").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
+async function load(f){
+  if(!f)return;
+  if(f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name)){$("#status").textContent=T[lang].notpdf;return}
   $("#status").textContent=T[lang].reading;
   try{
     const found=parse(await readLines(f));
@@ -161,8 +162,14 @@ $("#file").onchange=async e=>{
     buildForm();render();
     $("#status").textContent=T[lang].done;
   }catch(err){console.error(err);$("#status").textContent=T[lang].fail}
-  e.target.value="";
-};
+}
+$("#file").onchange=e=>{load(e.target.files[0]);e.target.value=""};
+const drop=$("#drop");
+/* stop the browser opening a PDF dropped outside the box */
+["dragover","drop"].forEach(n=>window.addEventListener(n,e=>e.preventDefault()));
+drop.addEventListener("dragover",()=>drop.classList.add("over"));
+drop.addEventListener("dragleave",e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove("over")});
+drop.addEventListener("drop",e=>{drop.classList.remove("over");load(e.dataTransfer.files[0])});
 $("#form").oninput=e=>{data[e.target.name]=e.target.value;render()};
 $("#form").onsubmit=e=>e.preventDefault();
 $("#lang").onclick=()=>{lang=lang==="en"?"es":"en";$("#status").textContent="";buildForm();render()};
