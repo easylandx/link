@@ -43,7 +43,7 @@ footer{background:#dce6f1;text-align:center;padding:16px}
 <iframe id="preview" title="Preview" sandbox="allow-popups"></iframe>
 </section>
 </main>
-<footer>© 2026 <a href="https://easylandx.github.io">EasyLandX</a></footer>
+<footer>© <a href="https://easylandx.github.io">EasyLandX</a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
@@ -89,7 +89,7 @@ ${sec(t.h_skills,list(data.skills),c)}
 ${sec(t.h_exp,list(data.experience),b)}
 ${sec(t.h_edu,list(data.education),c)}
 ${links?`<section style="background:${a};text-align:center"><div><h2>${t.contact}</h2>${links}</div></section>`:""}
-<footer>© 2026 ${esc(data.name||t.yours)} · <a href="https://easylandx.github.io">EasyLandX</a></footer></body></html>`;
+<footer>© ${esc(data.name||t.yours)} · <a href="https://easylandx.github.io">EasyLandX</a></footer></body></html>`;
 }
 const render=()=>$("#preview").srcdoc=page();
 
